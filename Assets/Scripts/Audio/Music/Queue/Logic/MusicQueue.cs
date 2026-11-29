@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Random = System.Random;
 
@@ -9,6 +10,8 @@ public class MusicQueue<TKey>
 
     public void SetClipKeys(IEnumerable<TKey> clips)
     {
+        ArgumentNullException.ThrowIfNull(clips);
+
         Clear();
 
         foreach (var clip in clips)

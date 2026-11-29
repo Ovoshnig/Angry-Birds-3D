@@ -16,7 +16,8 @@ public class ScoreModelTests
     public void TearDown() => _scoreModel.Dispose();
 
     [Test]
-    public void InitialScore_WhenCreated_IsZero() => Assert.AreEqual(0, _scoreModel.Score.CurrentValue);
+    public void InitialScore_WhenCreated_IsZero() => Assert.That(_scoreModel.Score.CurrentValue,
+        Is.EqualTo(0));
 
     [TestCase(1)]
     [TestCase(15)]
@@ -28,7 +29,7 @@ public class ScoreModelTests
 
         _scoreModel.Increase(positiveValue);
 
-        Assert.AreEqual(initialScore + positiveValue, _scoreModel.Score.CurrentValue);
+        Assert.That(_scoreModel.Score.CurrentValue, Is.EqualTo(initialScore + positiveValue));
     }
 
     [TestCase(-1)]
@@ -44,6 +45,6 @@ public class ScoreModelTests
 
         _scoreModel.Reset();
 
-        Assert.AreEqual(0, _scoreModel.Score.CurrentValue);
+        Assert.That(_scoreModel.Score.CurrentValue, Is.EqualTo(0));
     }
 }

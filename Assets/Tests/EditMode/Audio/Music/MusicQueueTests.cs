@@ -3,14 +3,12 @@ using Ovoshnig.Audio.Music.Queue;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
-using Unity.Scripting.LifecycleManagement;
 
 namespace Ovoshnig.Tests.EditMode.Audio.Music;
 
 public sealed class MusicQueueTests
 {
-    private MusicQueue<object> _queue = null;
+    private MusicQueue<object> _queue;
 
     [SetUp]
     public void SetUp() => _queue = new MusicQueue<object>();
@@ -19,7 +17,7 @@ public sealed class MusicQueueTests
     public void Clear_OnNewQueue_DoesNotThrow_AndQueueRemainsEmpty()
     {
         Assert.DoesNotThrow(_queue.Clear);
-        Assert.False(_queue.TryGetNextClipKey(out _));
+        Assert.That(_queue.TryGetNextClipKey(out _), Is.False);
     }
 
     [Test]
@@ -31,7 +29,7 @@ public sealed class MusicQueueTests
     {
         _queue.SetClipKeys([]);
 
-        Assert.False(_queue.TryGetNextClipKey(out _));
+        Assert.That(_queue.TryGetNextClipKey(out _), Is.False);
     }
 
     [Test]
@@ -39,8 +37,8 @@ public sealed class MusicQueueTests
     {
         bool ok = _queue.TryGetNextClipKey(out object key);
 
-        Assert.False(ok);
-        Assert.Null(key);
+        Assert.That(ok, Is.False);
+        Assert.That(key, Is.Null);
     }
 
     [Test]
@@ -52,13 +50,13 @@ public sealed class MusicQueueTests
 
         _queue.SetClipKeys([a, b, c]);
 
-        Assert.True(_queue.TryGetNextClipKey(out object k1));
-        Assert.AreSame(a, k1);
-        Assert.True(_queue.TryGetNextClipKey(out object k2));
-        Assert.AreSame(b, k2);
-        Assert.True(_queue.TryGetNextClipKey(out object k3));
-        Assert.AreSame(c, k3);
-        Assert.False(_queue.TryGetNextClipKey(out _));
+        Assert.That(_queue.TryGetNextClipKey(out object k1), Is.True);
+        Assert.That(k1, Is.SameAs(a));
+        Assert.That(_queue.TryGetNextClipKey(out object k2), Is.True);
+        Assert.That(k2, Is.SameAs(b));
+        Assert.That(_queue.TryGetNextClipKey(out object k3), Is.True);
+        Assert.That(k3, Is.SameAs(c));
+        Assert.That(_queue.TryGetNextClipKey(out _), Is.False);
     }
 
     [Test]
@@ -68,14 +66,14 @@ public sealed class MusicQueueTests
 
         _queue.Clear();
 
-        Assert.False(_queue.TryGetNextClipKey(out _));
+        Assert.That(_queue.TryGetNextClipKey(out _), Is.False);
     }
 
     [Test]
     public void ShuffleClipKeys_WhenEmpty_DoesNotThrow_AndRemainsEmpty()
     {
         Assert.DoesNotThrow(_queue.ShuffleClipKeys);
-        Assert.False(_queue.TryGetNextClipKey(out _));
+        Assert.That(_queue.TryGetNextClipKey(out _), Is.False);
     }
 
     [Test]
@@ -86,9 +84,9 @@ public sealed class MusicQueueTests
 
         _queue.ShuffleClipKeys();
 
-        Assert.True(_queue.TryGetNextClipKey(out object key));
-        Assert.AreSame(only, key);
-        Assert.False(_queue.TryGetNextClipKey(out _));
+        Assert.That(_queue.TryGetNextClipKey(out object key), Is.True);
+        Assert.That(key, Is.SameAs(only));
+        Assert.That(_queue.TryGetNextClipKey(out _), Is.False);
     }
 
     [Test]
@@ -101,7 +99,7 @@ public sealed class MusicQueueTests
 
         object[] dequeued = [.. DequeueAll(_queue)];
 
-        Assert.That(dequeued.Length, Is.EqualTo(items.Length));
+        Assert.That(dequeued, Has.Length.EqualTo(items.Length));
         CollectionAssert.AreEquivalent(items, dequeued);
     }
 
@@ -116,7 +114,7 @@ public sealed class MusicQueueTests
 
         object[] dequeued = [.. DequeueAll(_queue)];
 
-        Assert.That(dequeued.Length, Is.EqualTo(items.Length));
+        Assert.That(dequeued, Has.Length.EqualTo(items.Length));
         AssertMultisetEqualByReference(items, dequeued);
     }
 
@@ -130,7 +128,7 @@ public sealed class MusicQueueTests
             _queue.ShuffleClipKeys();
 
         object[] dequeued = [.. DequeueAll(_queue)];
-        Assert.That(dequeued.Length, Is.EqualTo(items.Length));
+        Assert.That(dequeued, Has.Length.EqualTo(items.Length));
         CollectionAssert.AreEquivalent(items, dequeued);
     }
 
@@ -143,39 +141,28 @@ public sealed class MusicQueueTests
     private static void AssertMultisetEqualByReference(IReadOnlyList<object> expected,
         IReadOnlyList<object> actual)
     {
-        static Dictionary<object, int> CountByRef(IEnumerable<object> sequence)
+        Dictionary<object, int> expectedCounts = CountByRef(expected);
+        Dictionary<object, int> actualCounts = CountByRef(actual);
+
+        Assert.That(actualCounts, Has.Count.EqualTo(expectedCounts.Count));
+
+        foreach (KeyValuePair<object, int> kvp in expectedCounts)
         {
-            Dictionary<object, int> dictionary = new(ReferenceEqualityComparer.Instance);
-            foreach (object obj in sequence)
-            {
-                dictionary.TryGetValue(obj, out int count);
-                dictionary[obj] = count + 1;
-            }
-
-            return dictionary;
-        }
-
-        Dictionary<object, int> expectedDictionary = CountByRef(expected);
-        Dictionary<object, int> actualDictionary = CountByRef(actual);
-
-        Assert.That(actualDictionary.Count, Is.EqualTo(expectedDictionary.Count));
-
-        foreach (KeyValuePair<object, int> kvp in expectedDictionary)
-        {
-            object key = kvp.Key;
-            int expectedCount = kvp.Value;
-            Assert.True(actualDictionary.TryGetValue(key, out int actualCount));
-            Assert.That(actualCount, Is.EqualTo(expectedCount));
+            Assert.That(actualCounts.TryGetValue(kvp.Key, out int actualCount), Is.True);
+            Assert.That(actualCount, Is.EqualTo(kvp.Value));
         }
     }
 
-    [NoAutoStaticsCleanup]
-    private sealed class ReferenceEqualityComparer : IEqualityComparer<object>
+    private static Dictionary<object, int> CountByRef(IEnumerable<object> sequence)
     {
-        public static readonly ReferenceEqualityComparer Instance = new();
+        Dictionary<object, int> dictionary = new(ReferenceEqualityComparer.Instance);
 
-        public new bool Equals(object x, object y) => ReferenceEquals(x, y);
+        foreach (object obj in sequence)
+        {
+            dictionary.TryGetValue(obj, out int count);
+            dictionary[obj] = count + 1;
+        }
 
-        public int GetHashCode(object @object) => RuntimeHelpers.GetHashCode(@object);
+        return dictionary;
     }
 }

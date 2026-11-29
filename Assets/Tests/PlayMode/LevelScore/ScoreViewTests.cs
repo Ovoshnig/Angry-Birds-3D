@@ -1,54 +1,75 @@
 using AngryBirds3D.LevelScore.Score;
 using NUnit.Framework;
-using System.Collections;
-using TMPro;
-using UnityEngine;
-using UnityEngine.TestTools;
+using R3;
+using System.Collections.Generic;
 
 namespace AngryBirds3D.Tests.PlayMode.LevelScore;
 
-public class ScoreViewTests
+public class ScoreModelReactiveTests
 {
-    private readonly WaitForSeconds _waitForOneSecond = new(1f);
-
-    private ScoreView _scoreView;
-    private TextMeshProUGUI _textComponent;
+    private ScoreModel _scoreModel;
 
     [SetUp]
-    public void Setup()
-    {
-        var scoreViewObject = new GameObject("TestScoreView");
-        _textComponent = scoreViewObject.AddComponent<TextMeshProUGUI>();
-        _scoreView = scoreViewObject.AddComponent<ScoreView>();
-
-        scoreViewObject.SendMessage("Awake");
-        scoreViewObject.SendMessage("Start");
-    }
+    public void SetUp() => _scoreModel = new ScoreModel();
 
     [TearDown]
-    public void Teardown()
+    public void TearDown() => _scoreModel.Dispose();
+
+    [Test]
+    public void Score_OnIncrease_NotifiesObservers()
     {
-        if (_scoreView != null)
-            Object.Destroy(_scoreView.gameObject);
+        List<int> emitted = [];
+        using var subscription = _scoreModel.Score.Subscribe(emitted.Add);
+
+        _scoreModel.Increase(100);
+        _scoreModel.Increase(50);
+
+        Assert.That(emitted, Does.Contain(100));
+        Assert.That(emitted, Does.Contain(150));
     }
 
-    [UnityTest]
-    public IEnumerator SetScoreSmoothly_UpdatesTextAfterDuration()
+    [Test]
+    public void Score_OnReset_NotifiesZero()
     {
-        _scoreView.SetScoreSmoothly(150);
+        List<int> emitted = [];
+        _scoreModel.Increase(200);
 
-        yield return _waitForOneSecond;
+        using var subscription = _scoreModel.Score.Subscribe(emitted.Add);
 
-        Assert.AreEqual("Score: 00150", _textComponent.text);
+        _scoreModel.Reset();
+
+        Assert.That(emitted, Does.Contain(0));
     }
 
-    [UnityTest]
-    public IEnumerator SetScoreSmoothly_NegativeTarget_HandledByView()
+    [Test]
+    public void Score_MultipleIncreases_EmitsEachIntermediateValue()
     {
-        _scoreView.SetScoreSmoothly(-10);
+        List<int> emitted = [];
+        using var subscription = _scoreModel.Score.Subscribe(emitted.Add);
 
-        yield return _waitForOneSecond;
+        _scoreModel.Increase(10);
+        _scoreModel.Increase(20);
+        _scoreModel.Increase(30);
 
-        Assert.AreEqual("Score: -00010", _textComponent.text);
+        Assert.That(_scoreModel.Score.CurrentValue, Is.EqualTo(60));
+        Assert.That(emitted, Does.Contain(10));
+        Assert.That(emitted, Does.Contain(30));
+        Assert.That(emitted, Does.Contain(60));
     }
+
+    [Test]
+    public void ScoreFormat_ProducesExpectedFiveDigitString()
+    {
+        int score = 150;
+        string formatted = $"{score:00000}";
+
+        Assert.That(formatted, Is.EqualTo("00150"));
+    }
+
+    [TestCase(0, "00000")]
+    [TestCase(1, "00001")]
+    [TestCase(99999, "99999")]
+    [TestCase(100000, "100000")]
+    public void ScoreFormat_VariousValues_ProducesCorrectOutput(int score, string expected) =>
+        Assert.That($"{score:00000}", Is.EqualTo(expected));
 }

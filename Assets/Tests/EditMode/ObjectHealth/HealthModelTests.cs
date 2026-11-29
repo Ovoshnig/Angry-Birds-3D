@@ -22,8 +22,8 @@ public class HealthModelTests
 
         _healthModel.ApplyDamage(positiveAmount);
 
-        float expectedhealth = Mathf.Max(0f, initialHealth - positiveAmount);
-        Assert.AreEqual(expectedhealth, _healthModel.Health);
+        float expectedHealth = Mathf.Max(0f, initialHealth - positiveAmount);
+        Assert.That(_healthModel.Health, Is.EqualTo(expectedHealth));
     }
 
     [Test]
@@ -33,7 +33,7 @@ public class HealthModelTests
 
         _healthModel.ApplyDamage(0f);
 
-        Assert.AreEqual(initialHealth, _healthModel.Health);
+        Assert.That(_healthModel.Health, Is.EqualTo(initialHealth));
     }
 
     [TestCase(-2f)]
