@@ -7,8 +7,7 @@ namespace Ovoshnig.Editor.Mediation;
 
 public static class MediatorDependencyValidator
 {
-    public static bool TryValidateScriptA(MonoScript scriptA, MediatorGeneratorWindow.MediatorType mediatorType,
-        out string error)
+    public static bool TryValidateScriptA(MonoScript scriptA, MediatorType mediatorType, out string error)
     {
         if (!TryValidateCommon(scriptA, out error))
             return false;
@@ -18,7 +17,7 @@ public static class MediatorDependencyValidator
 
         Type type = scriptA.GetClass();
 
-        if (mediatorType != MediatorGeneratorWindow.MediatorType.Standard && typeof(UIView).IsAssignableFrom(type))
+        if (mediatorType != MediatorType.Standard && typeof(UIView).IsAssignableFrom(type))
         {
             error = "Logic/Model dependency cannot inherit from UIView.";
             return false;
@@ -27,7 +26,7 @@ public static class MediatorDependencyValidator
         return true;
     }
 
-    public static bool TryValidateScriptB(MonoScript scriptB, MediatorGeneratorWindow.MediatorType mediatorType,
+    public static bool TryValidateScriptB(MonoScript scriptB, MediatorType mediatorType,
         out string error)
     {
         if (!TryValidateCommon(scriptB, out error))
@@ -38,7 +37,7 @@ public static class MediatorDependencyValidator
 
         Type type = scriptB.GetClass();
 
-        if (mediatorType != MediatorGeneratorWindow.MediatorType.Standard)
+        if (mediatorType != MediatorType.Standard)
         {
             if (!typeof(UIView).IsAssignableFrom(type))
             {

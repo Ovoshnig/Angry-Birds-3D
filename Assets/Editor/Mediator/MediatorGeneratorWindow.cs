@@ -9,13 +9,6 @@ namespace Ovoshnig.Editor.Mediation;
 
 public class MediatorGeneratorWindow : EditorWindow
 {
-    public enum MediatorType
-    {
-        Standard,
-        UIView,
-        UIViews
-    }
-
     [SerializeField] private MediatorType _selectedType;
     [SerializeField] private MonoScript _scriptA;
     [SerializeField] private MonoScript _scriptB;
@@ -223,9 +216,10 @@ public class MediatorGeneratorWindow : EditorWindow
         UpdateHelpBox(_helpBoxA, isScriptAValid, errorA);
         UpdateHelpBox(_helpBoxB, isScriptBValid, errorB);
 
-        bool canGenerate = _scriptA != null && _scriptB != null && isScriptAValid && isScriptBValid && areDistinct
-            && !string.IsNullOrWhiteSpace(_mediatorName);
+        bool canGenerate = _scriptA != null && _scriptB != null && isScriptAValid && isScriptBValid
+            && areDistinct && !string.IsNullOrWhiteSpace(_mediatorName);
         _generateButton.SetEnabled(canGenerate);
+
         _resetNameButton.style.display = _mediatorName != GetDefaultMediatorName()
             ? DisplayStyle.Flex
             : DisplayStyle.None;

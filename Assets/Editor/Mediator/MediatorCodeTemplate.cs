@@ -6,20 +6,22 @@ namespace Ovoshnig.Editor.Mediation;
 
 public static class MediatorCodeTemplate
 {
-    public static string Create(MediatorGeneratorWindow.MediatorType type, string mediatorName, string dependencyA,
+    public static string Create(MediatorType type, string mediatorName, string dependencyA,
         string dependencyB)
     {
         return type switch
         {
-            MediatorGeneratorWindow.MediatorType.Standard => GenerateStandard(mediatorName, dependencyA, dependencyB),
-            MediatorGeneratorWindow.MediatorType.UIView => GenerateUIView(mediatorName, dependencyA, dependencyB),
-            MediatorGeneratorWindow.MediatorType.UIViews => GenerateUIViews(mediatorName, dependencyA, dependencyB),
+            MediatorType.Standard => GenerateStandard(mediatorName, dependencyA, dependencyB),
+            MediatorType.UIView => GenerateUIView(mediatorName, dependencyA, dependencyB),
+            MediatorType.UIViews => GenerateUIViews(mediatorName, dependencyA, dependencyB),
             _ => throw new ArgumentOutOfRangeException(nameof(type), type, null)
         };
     }
 
     private static string GenerateStandard(string mediatorName, string dependencyA, string dependencyB)
     {
+        string paramA = GetParamName(dependencyA);
+        string paramB = GetParamName(dependencyB);
         string fieldA = GetPrivateFieldName(dependencyA);
         string fieldB = GetPrivateFieldName(dependencyB);
 
@@ -30,16 +32,11 @@ public static class MediatorCodeTemplate
 
             namespace ;
 
-            public class {{mediatorName}} : {{nameof(Mediator)}}
+            public class {{mediatorName}}({{dependencyA}} {{paramA}}, {{dependencyB}} {{paramB}})
+                : {{nameof(Mediator)}}
             {
-                private readonly {{dependencyA}} {{fieldA}};
-                private readonly {{dependencyB}} {{fieldB}};
-
-                public {{mediatorName}}({{dependencyA}} {{GetParamName(dependencyA)}}, {{dependencyB}} {{GetParamName(dependencyB)}})
-                {
-                    {{fieldA}} = {{GetParamName(dependencyA)}};
-                    {{fieldB}} = {{GetParamName(dependencyB)}};
-                }
+                private readonly {{dependencyA}} {{fieldA}} = {{paramA}};
+                private readonly {{dependencyB}} {{fieldB}} = {{paramB}};
 
                 protected override void Bind(CompositeDisposable disposables)
                 {
@@ -52,6 +49,7 @@ public static class MediatorCodeTemplate
 
     private static string GenerateUIView(string mediatorName, string dependencyA, string dependencyB)
     {
+        string serviceParam = GetParamName(dependencyA);
         string serviceField = GetPrivateFieldName(dependencyA);
 
         return
@@ -61,14 +59,13 @@ public static class MediatorCodeTemplate
 
             namespace ;
 
-            public class {{mediatorName}} : {{nameof(UIViewMediator<>)}}<{{dependencyB}}>
+            public class {{mediatorName}}({{dependencyA}} {{serviceParam}}, {{dependencyB}} view)
+                : {{nameof(UIViewMediator<>)}}<{{dependencyB}}>(view)
             {
-                private readonly {{dependencyA}} {{serviceField}};
+                private readonly {{dependencyA}} {{serviceField}} = {{serviceParam}};
 
-                public {{mediatorName}}({{dependencyA}} {{GetParamName(dependencyA)}}, {{dependencyB}} view)
-                    : base(view) => {{serviceField}} = {{GetParamName(dependencyA)}};
-
-                protected override void OnViewEnabled({{dependencyB}} view, CompositeDisposable viewDisposables)
+                protected override void OnViewEnabled({{dependencyB}} view,
+                    CompositeDisposable viewDisposables)
                 {
                     throw new System.NotImplementedException();
                 }
@@ -79,6 +76,7 @@ public static class MediatorCodeTemplate
 
     private static string GenerateUIViews(string mediatorName, string dependencyA, string dependencyB)
     {
+        string serviceParam = GetParamName(dependencyA);
         string serviceField = GetPrivateFieldName(dependencyA);
 
         return
@@ -89,14 +87,13 @@ public static class MediatorCodeTemplate
 
             namespace ;
 
-            public class {{mediatorName}} : {{nameof(UIViewsMediator<>)}}<{{dependencyB}}>
+            public class {{mediatorName}}({{dependencyA}} {{serviceParam}},
+                IReadOnlyList<{{dependencyB}}> views) : {{nameof(UIViewsMediator<>)}}<{{dependencyB}}>(views)
             {
-                private readonly {{dependencyA}} {{serviceField}};
+                private readonly {{dependencyA}} {{serviceField}} = {{serviceParam}};
 
-                public {{mediatorName}}({{dependencyA}} {{GetParamName(dependencyA)}}, IReadOnlyList<{{dependencyB}}> views)
-                    : base(views) => {{serviceField}} = {{GetParamName(dependencyA)}};
-
-                protected override void OnViewEnabled({{dependencyB}} view, CompositeDisposable viewDisposables)
+                protected override void OnViewEnabled({{dependencyB}} view,
+                    CompositeDisposable viewDisposables)
                 {
                     throw new System.NotImplementedException();
                 }
