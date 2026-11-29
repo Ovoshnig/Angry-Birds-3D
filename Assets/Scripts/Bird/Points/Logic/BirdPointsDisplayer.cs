@@ -1,10 +1,7 @@
 using AngryBirds3D.Bird.Entity;
 using Cysharp.Threading.Tasks;
-using R3;
-using System;
 using System.Collections.Generic;
 using System.Threading;
-using UnityEngine;
 
 namespace AngryBirds3D.Bird.Points;
 

@@ -1,7 +1,5 @@
 using AngryBirds3D.Slingshot.Shooting;
 using Ovoshnig.Cursor.State;
-using Ovoshnig.Mediation;
-using R3;
 
 namespace AngryBirds3D.Composition;
 

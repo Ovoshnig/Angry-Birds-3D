@@ -1,5 +1,3 @@
-using R3;
-using UnityEngine;
 using UnityEngine.UI;
 
 namespace Ovoshnig.UI.Basic;

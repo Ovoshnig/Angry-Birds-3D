@@ -1,6 +1,5 @@
 using AngryBirds3D.Bird.Entity;
 using Ovoshnig.GameSettings.BirdPower;
-using UnityEngine;
 
 namespace AngryBirds3D.Bird.Power;
 

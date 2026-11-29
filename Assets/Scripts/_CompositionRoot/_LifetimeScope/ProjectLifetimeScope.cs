@@ -8,8 +8,6 @@ using Ovoshnig.Screen.FullScreenAdjustment;
 using Ovoshnig.Screen.Input;
 using Ovoshnig.UI.Input;
 using UnityEngine;
-using VContainer;
-using VContainer.Unity;
 
 namespace AngryBirds3D.Composition;
 

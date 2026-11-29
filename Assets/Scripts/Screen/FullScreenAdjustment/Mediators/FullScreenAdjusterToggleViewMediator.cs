@@ -1,6 +1,3 @@
-using Ovoshnig.UI.Basic;
-using R3;
-
 namespace Ovoshnig.Screen.FullScreenAdjustment;
 
 public class FullScreenAdjusterToggleViewMediator(FullScreenAdjuster fullScreenAdjuster,

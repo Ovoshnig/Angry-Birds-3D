@@ -1,5 +1,4 @@
 using LitMotion;
-using UnityEngine;
 
 namespace AngryBirds3D.LevelScore.Points;
 

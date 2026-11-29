@@ -1,7 +1,6 @@
 using AngryBirds3D.Bird.Destruction;
 using AngryBirds3D.Bird.Entity;
 using Ovoshnig.Mediation;
-using R3;
 
 namespace AngryBirds3D.Bird.FeatherParticle;
 

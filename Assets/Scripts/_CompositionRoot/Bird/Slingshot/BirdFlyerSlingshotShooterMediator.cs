@@ -1,8 +1,6 @@
 using AngryBirds3D.Bird.Entity;
 using AngryBirds3D.Bird.Flight;
 using AngryBirds3D.Slingshot.Shooting;
-using Ovoshnig.Mediation;
-using R3;
 
 namespace AngryBirds3D.Composition;
 

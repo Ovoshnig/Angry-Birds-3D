@@ -1,9 +1,5 @@
-using R3;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEngine;
-using VContainer.Unity;
 using UnityScreen = UnityEngine.Screen;
 
 namespace Ovoshnig.Screen.ResolutionAdjustment;

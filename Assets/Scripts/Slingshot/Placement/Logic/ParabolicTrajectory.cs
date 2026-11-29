@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace AngryBirds3D.Slingshot.Placement;
 
 public static class ParabolicTrajectory

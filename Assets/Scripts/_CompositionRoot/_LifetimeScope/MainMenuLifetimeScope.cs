@@ -7,8 +7,6 @@ using Ovoshnig.Scene.Switching;
 using Ovoshnig.Screen;
 using Ovoshnig.UI.PanelSwitching;
 using UnityEngine;
-using VContainer;
-using VContainer.Unity;
 
 namespace AngryBirds3D.Composition;
 

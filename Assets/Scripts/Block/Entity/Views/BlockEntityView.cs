@@ -1,7 +1,6 @@
 using AngryBirds3D.Block.Destruction;
 using AngryBirds3D.Block.Particle;
 using Ovoshnig.ObjectDestruction.Entity;
-using UnityEngine;
 
 namespace AngryBirds3D.Block.Entity;
 

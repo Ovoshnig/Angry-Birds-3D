@@ -2,11 +2,8 @@ using AngryBirds3D.Pig.Entity;
 using Ovoshnig.ObjectDestruction.Destruction;
 using Ovoshnig.ObjectDestruction.Entity;
 using R3;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEngine;
-using VContainer.Unity;
 
 namespace AngryBirds3D.Pig.Tracking;
 

@@ -1,9 +1,5 @@
 using AngryBirds3D.Block.Entity;
 using AngryBirds3D.Block.Particle;
-using System;
-using UnityEngine;
-using VContainer;
-using VContainer.Unity;
 
 namespace AngryBirds3D.Block;
 

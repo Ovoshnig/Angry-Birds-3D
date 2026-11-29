@@ -1,7 +1,6 @@
 using AngryBirds3D.LevelState.Tracking;
 using Ovoshnig.UI.Basic;
 using Ovoshnig.Window.Pause;
-using R3;
 
 namespace AngryBirds3D.Composition;
 

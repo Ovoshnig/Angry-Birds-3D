@@ -1,6 +1,5 @@
 using AngryBirds3D.Bird.Power;
 using Ovoshnig.Mediation;
-using R3;
 
 namespace AngryBirds3D.Bird.ExplosionParticle;
 
@@ -17,5 +16,6 @@ public class ExplosionParticleViewBirdExploderMediator(ExplosionParticleView exp
             .AddTo(disposables);
     }
 
-    private void OnActivated(BirdExplosionData data) => _explosionParticleView.Play(data.Transform.position, data.Radius);
+    private void OnActivated(BirdExplosionData data) => _explosionParticleView.Play(data.Transform.position,
+        data.Radius);
 }

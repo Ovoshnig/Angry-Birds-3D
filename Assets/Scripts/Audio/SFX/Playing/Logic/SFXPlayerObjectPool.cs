@@ -1,7 +1,5 @@
 using Ovoshnig.Audio.SFX.Count;
 using R3;
-using System;
-using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.Pool;
 using AudioSettings = Ovoshnig.GameSettings.AudioSettings;

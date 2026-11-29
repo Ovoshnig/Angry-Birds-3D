@@ -1,6 +1,3 @@
-using R3;
-using UnityEngine;
-
 namespace Ovoshnig.Scene.Switching;
 
 public class LevelRatingView : MonoBehaviour

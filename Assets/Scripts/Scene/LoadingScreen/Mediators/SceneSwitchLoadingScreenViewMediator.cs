@@ -1,6 +1,4 @@
 using Ovoshnig.Scene.Switching;
-using Ovoshnig.UI.Basic;
-using R3;
 
 namespace Ovoshnig.Scene.LoadingScreen;
 

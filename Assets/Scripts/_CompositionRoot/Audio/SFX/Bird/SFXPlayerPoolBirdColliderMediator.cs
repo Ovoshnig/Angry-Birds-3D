@@ -1,8 +1,6 @@
 using AngryBirds3D.Bird.Entity;
 using Ovoshnig.Audio.SFX.Playing;
-using Ovoshnig.Mediation;
 using Ovoshnig.ObjectCollision.Collision;
-using R3;
 
 namespace AngryBirds3D.Composition;
 

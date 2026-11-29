@@ -1,4 +1,3 @@
-using UnityEngine;
 using GameSettingsAsset = Ovoshnig.GameSettings.GameSettings;
 
 namespace Ovoshnig.Scene.LevelButtonGeneration;

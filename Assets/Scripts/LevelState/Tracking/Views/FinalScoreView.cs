@@ -1,5 +1,3 @@
-using Ovoshnig.UI.Basic;
-using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace AngryBirds3D.LevelState.Tracking;

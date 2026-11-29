@@ -1,5 +1,3 @@
-using R3;
-
 namespace Ovoshnig.Window.Window;
 
 public interface IWindow

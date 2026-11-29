@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace AngryBirds3D.Block.Particle;
 
 [CreateAssetMenu(fileName = "BlockParticleProfile", menuName = "Scriptable Objects/Block Particle Profile")]

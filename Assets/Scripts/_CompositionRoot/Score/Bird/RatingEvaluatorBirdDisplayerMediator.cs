@@ -1,7 +1,5 @@
 using AngryBirds3D.Bird.Points;
 using AngryBirds3D.LevelScore.RatingEvaluation;
-using Ovoshnig.Mediation;
-using R3;
 
 namespace AngryBirds3D.Composition;
 

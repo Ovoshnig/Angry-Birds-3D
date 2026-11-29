@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace AngryBirds3D.Bird.FeatherParticle;
 
 [RequireComponent(typeof(ParticleSystem))]

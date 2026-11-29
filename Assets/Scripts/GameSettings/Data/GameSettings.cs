@@ -1,5 +1,4 @@
 using Ovoshnig.GameSettings.BirdPower;
-using UnityEngine;
 
 namespace Ovoshnig.GameSettings;
 

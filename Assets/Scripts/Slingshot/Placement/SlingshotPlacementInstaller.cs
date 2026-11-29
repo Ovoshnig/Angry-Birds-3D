@@ -1,7 +1,3 @@
-using System;
-using VContainer;
-using VContainer.Unity;
-
 namespace AngryBirds3D.Slingshot.Placement;
 
 [Serializable]

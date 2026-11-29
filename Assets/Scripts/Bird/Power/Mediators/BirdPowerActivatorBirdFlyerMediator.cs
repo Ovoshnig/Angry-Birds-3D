@@ -3,7 +3,6 @@ using AngryBirds3D.Bird.Flight;
 using Cysharp.Threading.Tasks;
 using Ovoshnig.GameSettings.BirdPower;
 using Ovoshnig.Mediation;
-using R3;
 using System.Threading;
 
 namespace AngryBirds3D.Bird.Power;

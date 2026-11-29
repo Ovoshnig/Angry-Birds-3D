@@ -1,6 +1,3 @@
-using Ovoshnig.UI.Basic;
-using R3;
-
 namespace Ovoshnig.Screen.ResolutionAdjustment;
 
 public class ResolutionAdjusterDropdownViewMediator(ResolutionAdjuster resolutionAdjuster,

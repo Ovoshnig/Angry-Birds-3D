@@ -2,10 +2,6 @@ using AngryBirds3D.LevelScore.Points;
 using AngryBirds3D.LevelScore.RatingEvaluation;
 using AngryBirds3D.LevelScore.RecordRating;
 using AngryBirds3D.LevelScore.Score;
-using System;
-using UnityEngine;
-using VContainer;
-using VContainer.Unity;
 
 namespace AngryBirds3D.LevelScore;
 

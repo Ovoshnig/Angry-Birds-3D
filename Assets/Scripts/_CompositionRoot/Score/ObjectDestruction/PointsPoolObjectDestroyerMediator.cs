@@ -1,8 +1,6 @@
 using AngryBirds3D.LevelScore.Points;
-using Ovoshnig.Mediation;
 using Ovoshnig.ObjectDestruction.Destruction;
 using Ovoshnig.ObjectDestruction.Entity;
-using R3;
 using UnityEngine;
 
 namespace AngryBirds3D.Composition;

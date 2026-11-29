@@ -1,7 +1,5 @@
 using AngryBirds3D.Bird.Power;
 using Ovoshnig.Audio.SFX.Playing;
-using Ovoshnig.Mediation;
-using R3;
 
 namespace AngryBirds3D.Composition;
 

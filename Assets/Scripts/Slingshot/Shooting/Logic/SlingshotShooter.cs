@@ -1,10 +1,6 @@
 using AngryBirds3D.Slingshot.Input;
 using AngryBirds3D.Slingshot.PointerPosition;
 using Ovoshnig.GameSettings;
-using R3;
-using System;
-using UnityEngine;
-using VContainer.Unity;
 
 namespace AngryBirds3D.Slingshot.Shooting;
 

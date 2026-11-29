@@ -2,10 +2,7 @@ using Ovoshnig.Window.Input;
 using Ovoshnig.Window.Pause;
 using Ovoshnig.Window.Resumption;
 using Ovoshnig.Window.Window;
-using System;
 using UnityEngine;
-using VContainer;
-using VContainer.Unity;
 
 namespace Ovoshnig.Window;
 

@@ -1,9 +1,6 @@
 using AngryBirds3D.Bird.Flight;
 using Ovoshnig.GameSettings;
 using Ovoshnig.ObjectCollision.Collision;
-using R3;
-using System;
-using VContainer.Unity;
 
 namespace AngryBirds3D.LevelState.Tracking;
 

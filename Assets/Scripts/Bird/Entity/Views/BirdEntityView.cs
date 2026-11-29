@@ -4,7 +4,6 @@ using AngryBirds3D.Bird.Flight;
 using AngryBirds3D.Bird.Power;
 using AngryBirds3D.LevelScore.Points;
 using Ovoshnig.ObjectCollision.Entity;
-using UnityEngine;
 
 namespace AngryBirds3D.Bird.Entity;
 

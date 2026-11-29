@@ -1,10 +1,7 @@
 using AngryBirds3D.LevelState.Tracking;
 using Ovoshnig.DataStorage.Storage;
 using Ovoshnig.GameSettings;
-using R3;
-using System;
 using UnityEngine.SceneManagement;
-using VContainer.Unity;
 
 namespace AngryBirds3D.LevelState.Achievement;
 

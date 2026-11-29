@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace AngryBirds3D.Block.Particle;
 
 [RequireComponent(typeof(ParticleSystem))]

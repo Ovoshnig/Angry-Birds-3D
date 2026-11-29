@@ -10,10 +10,7 @@ public class HealthModel(float health)
     public void ApplyDamage(float amount)
     {
         if (amount < 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(amount),
-                "The amount of damage cannot be negative.");
-        }
+            throw new ArgumentOutOfRangeException(nameof(amount), "The amount of damage cannot be negative.");
 
         if (amount == 0)
             return;

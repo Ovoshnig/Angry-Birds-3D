@@ -1,7 +1,5 @@
 using AngryBirds3D.Camera.Switching;
-using Ovoshnig.Mediation;
 using Ovoshnig.ObjectCollision.Collision;
-using R3;
 
 namespace AngryBirds3D.Composition;
 

@@ -1,6 +1,4 @@
-using Ovoshnig.UI.Basic;
 using Ovoshnig.Window.Window;
-using R3;
 
 namespace Ovoshnig.Window.Pause;
 

@@ -1,8 +1,4 @@
 using Ovoshnig.Extensions.UIToolkit;
-using Ovoshnig.UI.Basic;
-using R3;
-using System.Collections.Generic;
-using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Ovoshnig.Scene.Switching;

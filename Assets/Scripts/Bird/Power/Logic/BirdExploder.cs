@@ -1,5 +1,3 @@
-using R3;
-using UnityEngine;
 using UnityEngine.Audio;
 
 namespace AngryBirds3D.Bird.Power;

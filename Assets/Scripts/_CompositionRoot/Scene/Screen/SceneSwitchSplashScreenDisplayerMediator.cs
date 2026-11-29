@@ -1,8 +1,6 @@
 using Cysharp.Threading.Tasks;
-using Ovoshnig.Mediation;
 using Ovoshnig.Scene.Switching;
 using Ovoshnig.Screen.SplashScreen;
-using R3;
 
 namespace AngryBirds3D.Composition;
 

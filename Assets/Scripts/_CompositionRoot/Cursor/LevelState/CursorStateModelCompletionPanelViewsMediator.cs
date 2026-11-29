@@ -1,7 +1,5 @@
 using AngryBirds3D.LevelState.Tracking;
 using Ovoshnig.Cursor.State;
-using Ovoshnig.Mediation;
-using R3;
 using System.Collections.Generic;
 
 namespace AngryBirds3D.Composition;

@@ -1,6 +1,3 @@
-using R3;
-using UnityEngine;
-
 namespace AngryBirds3D.LevelState.Tracking;
 
 public abstract class CompletionPanelView : MonoBehaviour

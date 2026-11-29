@@ -1,11 +1,7 @@
 using AngryBirds3D.LevelScore.RatingEvaluation;
 using Ovoshnig.DataStorage.Storage;
-using R3;
-using System;
 using System.Collections.Generic;
-using UnityEngine;
 using UnityEngine.SceneManagement;
-using VContainer.Unity;
 
 namespace AngryBirds3D.LevelScore.RecordRating;
 

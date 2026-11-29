@@ -1,11 +1,7 @@
 using Cysharp.Threading.Tasks;
 using Ovoshnig.GameSettings;
-using R3;
-using System;
 using System.Threading;
-using UnityEngine;
 using UnityEngine.SceneManagement;
-using VContainer.Unity;
 
 namespace Ovoshnig.Scene.Switching;
 

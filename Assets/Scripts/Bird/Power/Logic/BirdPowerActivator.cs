@@ -1,9 +1,6 @@
 using AngryBirds3D.Bird.Entity;
 using AngryBirds3D.Bird.Flight;
 using AngryBirds3D.Bird.Input;
-using R3;
-using System;
-using VContainer.Unity;
 
 namespace AngryBirds3D.Bird.Power;
 

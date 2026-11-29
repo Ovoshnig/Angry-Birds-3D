@@ -3,9 +3,7 @@ using AngryBirds3D.Bird.Flight;
 using Cysharp.Threading.Tasks;
 using LitMotion;
 using Ovoshnig.GameSettings.BirdPower;
-using System;
 using System.Threading;
-using UnityEngine;
 
 namespace AngryBirds3D.Bird.Power;
 

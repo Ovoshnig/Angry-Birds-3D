@@ -1,6 +1,3 @@
-using R3;
-using System;
-
 namespace AngryBirds3D.LevelScore.Score;
 
 public sealed class ScoreModel : IDisposable

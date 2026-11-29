@@ -1,8 +1,3 @@
-using System;
-using UnityEngine;
-using VContainer;
-using VContainer.Unity;
-
 namespace AngryBirds3D.Bird.FeatherParticle;
 
 [Serializable]

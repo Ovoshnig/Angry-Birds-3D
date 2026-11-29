@@ -1,9 +1,6 @@
 using AngryBirds3D.Bird.Entity;
 using Ovoshnig.GameSettings;
 using Ovoshnig.ObjectCollision.Collision;
-using R3;
-using System;
-using VContainer.Unity;
 
 namespace AngryBirds3D.Bird.Destruction;
 
@@ -22,7 +19,8 @@ public sealed class BirdDestroyer(ObjectCollider objectCollider, BirdSettings bi
     public void Start()
     {
         _objectCollider.Collided
-            .Where(data => data.EntityView is BirdEntityView entityView && !entityView.DestroyerView.IsDestroying)
+            .Where(data => data.EntityView is BirdEntityView entityView
+                && !entityView.DestroyerView.IsDestroying)
             .Select(data => data.EntityView as BirdEntityView)
             .Do(entityView =>
             {

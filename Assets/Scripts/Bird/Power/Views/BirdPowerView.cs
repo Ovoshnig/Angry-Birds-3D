@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace AngryBirds3D.Bird.Power;
 
 public class BirdPowerView : MonoBehaviour

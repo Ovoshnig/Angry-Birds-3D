@@ -14,8 +14,6 @@ using Ovoshnig.Scene.Switching;
 using Ovoshnig.Skybox;
 using Ovoshnig.Window;
 using UnityEngine;
-using VContainer;
-using VContainer.Unity;
 
 namespace AngryBirds3D.Composition;
 

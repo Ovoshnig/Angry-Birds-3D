@@ -1,8 +1,5 @@
 using AngryBirds3D.LevelScore.Score;
 using Ovoshnig.GameSettings;
-using R3;
-using System;
-using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace AngryBirds3D.LevelScore.RatingEvaluation;

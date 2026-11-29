@@ -1,6 +1,4 @@
 using Cysharp.Threading.Tasks;
-using R3;
-using UnityEngine;
 
 namespace Ovoshnig.UI.TextPrinting;
 

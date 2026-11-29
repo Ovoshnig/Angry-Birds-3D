@@ -1,6 +1,5 @@
 using Ovoshnig.UI.Basic;
 using Ovoshnig.UI.Input;
-using R3;
 using System.Collections.Generic;
 
 namespace Ovoshnig.UI.TextPrinting;

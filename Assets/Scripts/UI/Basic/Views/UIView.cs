@@ -1,6 +1,3 @@
-using R3;
-using UnityEngine;
-
 namespace Ovoshnig.UI.Basic;
 
 public abstract class UIView : MonoBehaviour

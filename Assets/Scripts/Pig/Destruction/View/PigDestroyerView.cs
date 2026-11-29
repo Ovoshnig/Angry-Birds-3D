@@ -1,6 +1,5 @@
 using AngryBirds3D.Pig.Animation;
 using Ovoshnig.ObjectDestruction.Destruction;
-using UnityEngine;
 
 namespace AngryBirds3D.Pig.Destruction;
 

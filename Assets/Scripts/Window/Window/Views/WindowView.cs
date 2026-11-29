@@ -1,4 +1,3 @@
-using R3;
 using UnityEngine;
 
 namespace Ovoshnig.Window.Window;

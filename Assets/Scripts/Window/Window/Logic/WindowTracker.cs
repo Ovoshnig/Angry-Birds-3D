@@ -1,6 +1,3 @@
-using R3;
-using System;
-
 namespace Ovoshnig.Window.Window;
 
 public sealed class WindowTracker : IDisposable

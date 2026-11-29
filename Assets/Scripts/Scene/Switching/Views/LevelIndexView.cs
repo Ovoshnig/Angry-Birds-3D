@@ -1,7 +1,4 @@
-using Ovoshnig.UI.Basic;
-using R3;
 using TMPro;
-using UnityEngine;
 
 namespace Ovoshnig.Scene.Switching;
 

@@ -1,5 +1,4 @@
 using Ovoshnig.GameSettings;
-using UnityEngine;
 using UnityEngine.Audio;
 
 namespace AngryBirds3D.Slingshot.Shooting;

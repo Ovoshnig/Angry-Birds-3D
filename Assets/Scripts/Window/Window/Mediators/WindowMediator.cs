@@ -1,5 +1,4 @@
 using Ovoshnig.Mediation;
-using R3;
 
 namespace Ovoshnig.Window.Window;
 

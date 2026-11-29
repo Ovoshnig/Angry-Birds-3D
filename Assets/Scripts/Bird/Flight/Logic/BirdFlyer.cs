@@ -2,10 +2,7 @@ using AngryBirds3D.Bird.Destruction;
 using AngryBirds3D.Bird.Entity;
 using Cysharp.Threading.Tasks;
 using Ovoshnig.GameSettings;
-using R3;
-using System;
 using System.Threading;
-using UnityEngine;
 
 namespace AngryBirds3D.Bird.Flight;
 

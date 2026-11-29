@@ -1,8 +1,5 @@
 using Ovoshnig.DataStorage.Storage;
 using Ovoshnig.GameSettings;
-using Ovoshnig.UI.Basic;
-using R3;
-using System.Collections.Generic;
 using UnityEngine.SceneManagement;
 
 namespace Ovoshnig.Scene.Switching;

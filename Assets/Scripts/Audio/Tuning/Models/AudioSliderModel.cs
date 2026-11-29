@@ -1,9 +1,6 @@
 using Ovoshnig.DataStorage.Storage;
 using Ovoshnig.GameSettings;
-using Ovoshnig.UI.Basic;
-using R3;
-using System;
-using VContainer.Unity;
+using AudioSettings = Ovoshnig.GameSettings.AudioSettings;
 
 namespace Ovoshnig.Audio.Tuning;
 

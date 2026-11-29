@@ -1,6 +1,5 @@
 using AngryBirds3D.Bird.Entity;
 using System.Collections.Generic;
-using VContainer.Unity;
 
 namespace AngryBirds3D.Bird.Queue;
 

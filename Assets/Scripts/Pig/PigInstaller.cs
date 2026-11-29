@@ -1,9 +1,5 @@
 using AngryBirds3D.Pig.Entity;
 using AngryBirds3D.Pig.Tracking;
-using System;
-using UnityEngine;
-using VContainer;
-using VContainer.Unity;
 
 namespace AngryBirds3D.Pig;
 

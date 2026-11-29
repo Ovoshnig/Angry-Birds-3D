@@ -1,9 +1,6 @@
 using Cysharp.Threading.Tasks;
 using LitMotion;
 using LitMotion.Extensions;
-using Ovoshnig.UI.Basic;
-using R3;
-using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace AngryBirds3D.LevelScore.Points;

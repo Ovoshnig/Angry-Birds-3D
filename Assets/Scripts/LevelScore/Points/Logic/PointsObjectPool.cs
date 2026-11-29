@@ -1,10 +1,6 @@
 using Cysharp.Threading.Tasks;
 using Ovoshnig.GameSettings;
-using R3;
-using System;
-using UnityEngine;
 using UnityEngine.Pool;
-using Object = UnityEngine.Object;
 
 namespace AngryBirds3D.LevelScore.Points;
 

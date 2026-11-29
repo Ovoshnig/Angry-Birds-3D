@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace AngryBirds3D.Bird.Animation;
 
 public static class BirdAnimationConstants

@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace AngryBirds3D.Pig.Animation;
 
 public static class PigAnimationConstants

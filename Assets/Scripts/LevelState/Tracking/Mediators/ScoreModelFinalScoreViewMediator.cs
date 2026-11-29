@@ -1,6 +1,4 @@
 using AngryBirds3D.LevelScore.Score;
-using Ovoshnig.UI.Basic;
-using R3;
 
 namespace AngryBirds3D.LevelState.Tracking;
 

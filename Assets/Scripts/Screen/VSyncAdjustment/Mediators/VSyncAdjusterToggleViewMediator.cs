@@ -1,6 +1,3 @@
-using Ovoshnig.UI.Basic;
-using R3;
-
 namespace Ovoshnig.Screen.VSyncAdjustment;
 
 public class VSyncAdjusterToggleViewMediator(VSyncAdjuster vSyncAdjuster, VSyncAdjustToggleView view)

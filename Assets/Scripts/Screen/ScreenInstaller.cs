@@ -1,10 +1,6 @@
 using Ovoshnig.Screen.FullScreenAdjustment;
 using Ovoshnig.Screen.ResolutionAdjustment;
 using Ovoshnig.Screen.VSyncAdjustment;
-using System;
-using UnityEngine;
-using VContainer;
-using VContainer.Unity;
 
 namespace Ovoshnig.Screen;
 

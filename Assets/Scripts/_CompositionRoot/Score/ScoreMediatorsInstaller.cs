@@ -1,6 +1,3 @@
-using VContainer;
-using VContainer.Unity;
-
 namespace AngryBirds3D.Composition;
 
 public class ScoreMediatorsInstaller : IInstaller

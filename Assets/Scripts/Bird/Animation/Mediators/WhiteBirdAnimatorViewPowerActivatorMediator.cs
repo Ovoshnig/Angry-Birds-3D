@@ -1,6 +1,5 @@
 using AngryBirds3D.Bird.Power;
 using Ovoshnig.Mediation;
-using R3;
 
 namespace AngryBirds3D.Bird.Animation;
 
@@ -12,7 +11,8 @@ public class WhiteBirdAnimatorViewPowerActivatorMediator(BirdPowerActivator bird
     {
         _birdPowerActivator.Activated
             .Where(entityView => entityView.PowerView.PowerType == BirdPowerType.EggDropping)
-            .Subscribe(entityView => entityView.AnimatorView.SetTrigger(BirdAnimationConstants.EggDroppedTriggerId))
+            .Subscribe(entityView => entityView.AnimatorView.SetTrigger(
+                BirdAnimationConstants.EggDroppedTriggerId))
             .AddTo(disposables);
     }
 }

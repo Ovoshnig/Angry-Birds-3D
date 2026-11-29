@@ -1,7 +1,3 @@
-using R3;
-using System;
-using UnityEngine;
-
 namespace Ovoshnig.GameState.Pause;
 
 public sealed class GamePauser : IDisposable

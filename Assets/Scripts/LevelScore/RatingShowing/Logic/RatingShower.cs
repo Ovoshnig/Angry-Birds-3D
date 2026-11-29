@@ -1,6 +1,5 @@
 using Ovoshnig.DataStorage.Storage;
 using System.Collections.Generic;
-using VContainer.Unity;
 
 namespace AngryBirds3D.LevelScore.RatingShowing;
 

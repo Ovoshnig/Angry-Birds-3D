@@ -1,6 +1,5 @@
 using AngryBirds3D.LevelScore.Points;
 using Ovoshnig.Mediation;
-using R3;
 
 namespace AngryBirds3D.LevelScore.Score;
 

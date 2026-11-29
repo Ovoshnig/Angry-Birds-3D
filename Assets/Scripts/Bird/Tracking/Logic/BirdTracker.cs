@@ -1,10 +1,7 @@
 using AngryBirds3D.Bird.Destruction;
 using AngryBirds3D.Bird.Entity;
 using AngryBirds3D.Bird.Flight;
-using R3;
-using System;
 using System.Collections.Generic;
-using VContainer.Unity;
 
 namespace AngryBirds3D.Bird.Tracking;
 

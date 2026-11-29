@@ -1,7 +1,4 @@
 using Ovoshnig.Screen.Input;
-using R3;
-using System;
-using VContainer.Unity;
 using UnityScreen = UnityEngine.Screen;
 
 namespace Ovoshnig.Screen.FullScreenAdjustment;

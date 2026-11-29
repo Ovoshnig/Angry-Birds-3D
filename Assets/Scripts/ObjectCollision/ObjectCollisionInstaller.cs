@@ -1,9 +1,5 @@
 using Ovoshnig.ObjectCollision.Collision;
 using Ovoshnig.ObjectCollision.Entity;
-using System;
-using UnityEngine;
-using VContainer;
-using VContainer.Unity;
 
 namespace Ovoshnig.ObjectCollision;
 

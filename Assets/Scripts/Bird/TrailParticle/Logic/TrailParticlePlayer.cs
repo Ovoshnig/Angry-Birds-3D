@@ -2,13 +2,8 @@ using AngryBirds3D.Bird.Flight;
 using AngryBirds3D.Bird.Power;
 using Cysharp.Threading.Tasks;
 using Ovoshnig.GameSettings;
-using R3;
-using System;
 using System.Collections.Generic;
-using UnityEngine;
 using UnityEngine.Pool;
-using VContainer.Unity;
-using Object = UnityEngine.Object;
 
 namespace AngryBirds3D.Bird.TrailParticle;
 

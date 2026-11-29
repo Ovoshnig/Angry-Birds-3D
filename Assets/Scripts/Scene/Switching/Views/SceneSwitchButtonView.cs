@@ -1,6 +1,3 @@
-using Ovoshnig.UI.Basic;
-using UnityEngine;
-
 namespace Ovoshnig.Scene.Switching;
 
 public class SceneSwitchButtonView : ButtonView

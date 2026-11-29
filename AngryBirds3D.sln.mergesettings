@@ -13,6 +13,7 @@
     <NestedProject ProjectName="Tests.EditMode.LevelScore" FolderPath="Tests" />
     <NestedProject ProjectName="Tests.EditMode.ObjectCollision" FolderPath="Tests" />
     <NestedProject ProjectName="Tests.EditMode.ObjectHealth" FolderPath="Tests" />
+    <NestedProject ProjectName="Tests.PlayMode.LevelScore" FolderPath="Tests" />
   </NestedProjects>
   <ProjectConflictResolution>PreserveUnity</ProjectConflictResolution>
   <DefaultProcessingPolicy>NestedProjectOnly</DefaultProcessingPolicy>

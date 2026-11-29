@@ -1,6 +1,3 @@
-using System;
-using UnityEngine;
-
 namespace Ovoshnig.Screen.ResolutionAdjustment;
 
 public record ResolutionData(int Width, int Height, RefreshRate RefreshRate) : IComparable<ResolutionData>

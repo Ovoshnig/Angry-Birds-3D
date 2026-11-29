@@ -1,6 +1,5 @@
 using Ovoshnig.ObjectCollision.Entity;
 using R3;
-using System;
 using System.Collections.Generic;
 
 namespace Ovoshnig.ObjectCollision.Collision;

@@ -1,6 +1,4 @@
 using Ovoshnig.UI.Basic;
-using R3;
-using UnityEngine;
 
 namespace Ovoshnig.UI.PanelSwitching;
 

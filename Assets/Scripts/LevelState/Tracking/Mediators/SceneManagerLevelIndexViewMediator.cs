@@ -1,6 +1,4 @@
 using Ovoshnig.GameSettings;
-using Ovoshnig.UI.Basic;
-using R3;
 using UnityEngine.SceneManagement;
 
 namespace AngryBirds3D.LevelState.Tracking;

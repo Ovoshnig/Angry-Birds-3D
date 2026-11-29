@@ -1,7 +1,3 @@
-using System;
-using VContainer;
-using VContainer.Unity;
-
 namespace Ovoshnig.GameState.Pause;
 
 [Serializable]

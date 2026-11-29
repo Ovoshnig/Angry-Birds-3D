@@ -1,7 +1,5 @@
-using R3;
 using System.Collections.Generic;
 using TMPro;
-using UnityEngine;
 
 namespace Ovoshnig.UI.Basic;
 

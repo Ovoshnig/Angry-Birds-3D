@@ -2,10 +2,6 @@ using AngryBirds3D.Bird.Destruction;
 using AngryBirds3D.Bird.Entity;
 using AngryBirds3D.Bird.Flight;
 using Ovoshnig.GameSettings.BirdPower;
-using R3;
-using System;
-using UnityEngine;
-using Object = UnityEngine.Object;
 
 namespace AngryBirds3D.Bird.Power;
 

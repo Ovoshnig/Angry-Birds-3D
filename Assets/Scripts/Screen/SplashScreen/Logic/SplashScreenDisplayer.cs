@@ -1,9 +1,6 @@
 using Cysharp.Threading.Tasks;
 using Ovoshnig.Screen.Input;
-using R3;
-using System;
 using System.Threading;
-using VContainer.Unity;
 using UnitySplashScreen = UnityEngine.Rendering.SplashScreen;
 
 namespace Ovoshnig.Screen.SplashScreen;

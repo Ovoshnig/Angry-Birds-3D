@@ -1,7 +1,4 @@
 using Cysharp.Threading.Tasks;
-using Ovoshnig.UI.Basic;
-using R3;
-using System.Collections.Generic;
 
 namespace Ovoshnig.Scene.Switching;
 

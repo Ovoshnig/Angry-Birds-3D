@@ -1,7 +1,4 @@
 using Ovoshnig.Window.Input;
-using R3;
-using System;
-using VContainer.Unity;
 
 namespace Ovoshnig.Window.Window;
 

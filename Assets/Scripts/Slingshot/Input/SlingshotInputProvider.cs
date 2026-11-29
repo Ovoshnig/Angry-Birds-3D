@@ -1,6 +1,4 @@
 using Ovoshnig.InputProvision.Provision;
-using R3;
-using UnityEngine;
 
 namespace AngryBirds3D.Slingshot.Input;
 

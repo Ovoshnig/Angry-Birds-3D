@@ -1,7 +1,5 @@
 using Ovoshnig.GameState.Pause;
-using Ovoshnig.Mediation;
 using Ovoshnig.Window.Window;
-using R3;
 
 namespace AngryBirds3D.Composition;
 

@@ -1,6 +1,4 @@
 using LitMotion;
-using System;
-using UnityEngine;
 
 namespace Ovoshnig.GameSettings.BirdPower;
 

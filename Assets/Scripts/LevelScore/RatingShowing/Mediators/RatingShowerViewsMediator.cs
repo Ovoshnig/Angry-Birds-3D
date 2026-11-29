@@ -1,5 +1,3 @@
-using Ovoshnig.UI.Basic;
-using R3;
 using System.Collections.Generic;
 
 namespace AngryBirds3D.LevelScore.RatingShowing;

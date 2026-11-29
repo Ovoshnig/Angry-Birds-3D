@@ -1,5 +1,4 @@
 using Ovoshnig.ObjectCollision.Collision;
-using UnityEngine;
 
 namespace Ovoshnig.ObjectCollision.Entity;
 

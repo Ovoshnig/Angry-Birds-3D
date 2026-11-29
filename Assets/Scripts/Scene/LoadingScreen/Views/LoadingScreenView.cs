@@ -1,5 +1,3 @@
-using Ovoshnig.UI.Basic;
-using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Ovoshnig.Scene.LoadingScreen;

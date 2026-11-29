@@ -1,10 +1,8 @@
 using Cysharp.Threading.Tasks;
 using LitMotion;
 using Ovoshnig.GameSettings;
-using System;
 using System.Collections.Generic;
 using System.Threading;
-using UnityEngine;
 
 namespace AngryBirds3D.Bird.Flight;
 

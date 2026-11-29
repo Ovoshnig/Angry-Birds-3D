@@ -1,6 +1,4 @@
 using Ovoshnig.Screen.SplashScreen;
-using VContainer;
-using VContainer.Unity;
 
 namespace AngryBirds3D.Composition;
 

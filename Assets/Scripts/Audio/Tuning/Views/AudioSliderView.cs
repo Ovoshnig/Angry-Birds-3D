@@ -1,6 +1,3 @@
-using Ovoshnig.UI.Basic;
-using UnityEngine;
-
 namespace Ovoshnig.Audio.Tuning;
 
 public class AudioSliderView : SliderView

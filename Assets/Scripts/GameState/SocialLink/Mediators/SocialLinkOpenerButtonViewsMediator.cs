@@ -1,7 +1,4 @@
-using Ovoshnig.UI.Basic;
-using R3;
 using System.Collections.Generic;
-using UnityEngine;
 
 namespace Ovoshnig.GameState.SocialLink;
 

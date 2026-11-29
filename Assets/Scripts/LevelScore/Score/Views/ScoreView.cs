@@ -1,6 +1,4 @@
 using LitMotion;
-using Ovoshnig.UI.Basic;
-using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace AngryBirds3D.LevelScore.Score;

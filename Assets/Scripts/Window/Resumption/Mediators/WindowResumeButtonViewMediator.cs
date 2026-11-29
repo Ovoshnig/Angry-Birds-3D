@@ -1,5 +1,3 @@
-using Ovoshnig.UI.Basic;
-using R3;
 using WindowBase = Ovoshnig.Window.Window.Window;
 
 namespace Ovoshnig.Window.Resumption;

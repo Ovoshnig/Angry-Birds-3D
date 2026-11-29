@@ -1,6 +1,4 @@
 using Cysharp.Threading.Tasks;
-using Ovoshnig.UI.Basic;
-using R3;
 
 namespace AngryBirds3D.LevelScore.RecordRating;
 

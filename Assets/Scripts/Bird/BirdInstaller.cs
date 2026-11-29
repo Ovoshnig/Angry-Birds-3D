@@ -10,10 +10,6 @@ using AngryBirds3D.Bird.Power;
 using AngryBirds3D.Bird.Queue;
 using AngryBirds3D.Bird.Tracking;
 using AngryBirds3D.Bird.TrailParticle;
-using System;
-using UnityEngine;
-using VContainer;
-using VContainer.Unity;
 
 namespace AngryBirds3D.Bird;
 

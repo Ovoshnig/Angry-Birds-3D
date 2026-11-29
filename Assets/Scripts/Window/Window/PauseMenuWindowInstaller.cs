@@ -1,7 +1,4 @@
 using Ovoshnig.Extensions.VContainer;
-using System;
-using VContainer;
-using VContainer.Unity;
 
 namespace Ovoshnig.Window.Window;
 
