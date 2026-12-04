@@ -1,0 +1,8 @@
+﻿<Project Sdk="Unity.EntryPoint.Sdk">
+    <PropertyGroup>
+        <SolutionGenerationPackages>All</SolutionGenerationPackages>
+    </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="Assets/Scripts/_CompositionRoot/CompositionRoot.csproj" />
+    </ItemGroup>
+</Project>

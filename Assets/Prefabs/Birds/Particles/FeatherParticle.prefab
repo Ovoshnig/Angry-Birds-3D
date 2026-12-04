@@ -4857,7 +4857,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89c4606e4edcea447897b52ddf58b998, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Particle::FeatherParticleView
+  m_EditorClassIdentifier: Bird::AngryBirds3D.Bird.FeatherParticle.FeatherParticleView
   _forceMultiplier: 0.5
   _maxParticles: 25
   _minParticles: 3

@@ -1,0 +1,60 @@
+<Project Sdk="Unity.Test.Sdk">
+  <PropertyGroup>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
+    <EnableUnityEngineReferences>true</EnableUnityEngineReferences>
+    <AssemblyName>Tests.EditMode.ObjectCollision</AssemblyName>
+    <RootNamespace></RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsUnityTestAssembly>true</IsUnityTestAssembly>
+  </PropertyGroup>
+  <PropertyGroup>
+    <UnityPlatformInclude>Editor</UnityPlatformInclude>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="**/*.cs" Exclude="**/.*" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(DesignTimeBuild)' == 'true'">
+    <None Include="**/*.uxml" />
+    <None Include="**/*.uss" />
+    <None Include="**/*.shader" />
+    <None Include="**/*.compute" />
+    <None Include="**/*.cginc" />
+    <None Include="**/*.hlsl" />
+    <None Include="**/*.glslinc" />
+    <None Include="**/*.template" />
+    <None Include="**/*.raytrace" />
+    <None Include="**/*.urtshader" />
+    <None Include="**/*.asmdef" />
+    <None Include="**/*.txt" />
+    <None Include="**/*.xml" />
+    <None Include="**/*.fnt" />
+    <None Include="**/*.cd" />
+    <None Include="**/*.rsp" />
+    <None Include="**/*.asmref" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Scripts/ObjectCollision/ObjectCollision.csproj" />
+    <ProjectReference Include="../../../Scripts/GameSettings/GameSettings.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <UpmProjectReference Include="UnityEngine.TestRunner.gen.csproj" />
+    <UpmProjectReference Include="UnityEditor.TestRunner.gen.csproj" />
+    <UpmProjectReference Include="UnityEngine.UI.gen.csproj" />
+    <UpmProjectReference Include="UnityEditor.UI.gen.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!--
+        Original AsmDef file references unresolved AsmDef guids. Most likely these Guids points to AsmDefs defined in packages.
+            - Ensure your project has been opened with Unity and the Library folder is present.
+            - Search the unresolved GUID (listed below) in .asmdef.meta files
+            - Get the name of .asmdef.meta file containing the GUID (for instance, foo.asmdef.meta)
+            - Replace the .asmdef.meta extension with .csproj (for instance, foo.csproj)
+            - Replace the GUID with the name above (foo.csproj)
+    -->
+
+    <!--<UpmProjectReference Include="0200b5e7c37305d49adde3e1e1b6bd1d" />-->
+  </ItemGroup>
+  <!-- This assembly's own analyzer scope file, so its scoped analyzers, ruleset, globalconfig and additional files apply here. Projects that reference this one receive the same file automatically. -->
+  <Import Project="$(MSBuildProjectDirectory)/Tests.EditMode.ObjectCollision.Analyzers.gen.props" Condition="Exists('$(MSBuildProjectDirectory)/Tests.EditMode.ObjectCollision.Analyzers.gen.props')" />
+</Project>

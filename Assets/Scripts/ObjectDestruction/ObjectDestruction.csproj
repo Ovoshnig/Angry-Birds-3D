@@ -1,0 +1,60 @@
+<Project Sdk="Unity.Sdk">
+  <PropertyGroup>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
+    <EnableUnityEngineReferences>true</EnableUnityEngineReferences>
+    <AssemblyName>ObjectDestruction</AssemblyName>
+    <RootNamespace></RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="**/*.cs" Exclude="**/.*" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(DesignTimeBuild)' == 'true'">
+    <None Include="**/*.uxml" />
+    <None Include="**/*.uss" />
+    <None Include="**/*.shader" />
+    <None Include="**/*.compute" />
+    <None Include="**/*.cginc" />
+    <None Include="**/*.hlsl" />
+    <None Include="**/*.glslinc" />
+    <None Include="**/*.template" />
+    <None Include="**/*.raytrace" />
+    <None Include="**/*.urtshader" />
+    <None Include="**/*.asmdef" />
+    <None Include="**/*.txt" />
+    <None Include="**/*.xml" />
+    <None Include="**/*.fnt" />
+    <None Include="**/*.cd" />
+    <None Include="**/*.rsp" />
+    <None Include="**/*.asmref" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ObjectCollision/ObjectCollision.csproj" />
+    <ProjectReference Include="../ObjectHealth/ObjectHealth.csproj" />
+    <ProjectReference Include="../LevelScore/LevelScore.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <UpmProjectReference Include="VContainer.gen.csproj" />
+    <UpmProjectReference Include="UnityEngine.UI.gen.csproj" />
+    <UpmProjectReference Include="UnityEditor.UI.gen.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Unity.Collections.LowLevel.ILSupport.dll" />
+    <Reference Include="ProjectAuditorRules.DiagnosticsInspector.dll" />
+    <Reference Include="System.ComponentModel.Annotations.dll" />
+    <Reference Include="R3.dll" />
+    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis.CSharp.dll" />
+    <Reference Include="nunit.framework.dll" />
+    <Reference Include="Domain_Reload_Analyzer.dll" />
+    <Reference Include="UnityPipeline.System.Runtime.CompilerServices.Unsafe.dll" />
+    <Reference Include="NuGetForUnity.PluginAPI.dll" />
+    <Reference Include="UnityPipeline.System.Collections.Immutable.dll" />
+    <Reference Include="Newtonsoft.Json.dll" />
+    <Reference Include="Mono.Cecil.dll" />
+    <Reference Include="UnityPipeline.System.Reflection.Metadata.dll" />
+    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis.dll" />
+  </ItemGroup>
+  <!-- This assembly's own analyzer scope file, so its scoped analyzers, ruleset, globalconfig and additional files apply here. Projects that reference this one receive the same file automatically. -->
+  <Import Project="$(MSBuildProjectDirectory)/ObjectDestruction.Analyzers.gen.props" Condition="Exists('$(MSBuildProjectDirectory)/ObjectDestruction.Analyzers.gen.props')" />
+</Project>

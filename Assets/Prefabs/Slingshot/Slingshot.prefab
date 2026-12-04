@@ -452,7 +452,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2294a21a78624054a93de7c5139b2593, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SlingshotHandler
+  m_EditorClassIdentifier: Slingshot::AngryBirds3D.Slingshot.Shooting.SlingshotShooterView
   _leftRubber: {fileID: 5857934459864665325}
   _rightRubber: {fileID: 2178253006691466478}
   <CenterAnchor>k__BackingField: {fileID: 1943040412088983679}

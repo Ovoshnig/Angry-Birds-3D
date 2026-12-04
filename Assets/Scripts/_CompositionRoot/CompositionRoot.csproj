@@ -1,0 +1,54 @@
+<Project Sdk="Unity.Sdk">
+  <PropertyGroup>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
+    <EnableUnityEngineReferences>true</EnableUnityEngineReferences>
+    <AssemblyName>CompositionRoot</AssemblyName>
+    <RootNamespace></RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="**/*.cs" Exclude="**/.*" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AddressableLoading/AddressableLoading.csproj" />
+    <ProjectReference Include="../Audio/Music/Audio.Music.csproj" />
+    <ProjectReference Include="../Audio/SFX/Audio.SFX.csproj" />
+    <ProjectReference Include="../Audio/Tuning/Audio.Tuning.csproj" />
+    <ProjectReference Include="../Bird/Bird.csproj" />
+    <ProjectReference Include="../Block/Block.csproj" />
+    <ProjectReference Include="../Camera/Camera.csproj" />
+    <ProjectReference Include="../Cursor/Cursor.csproj" />
+    <ProjectReference Include="../DataStorage/DataStorage.csproj" />
+    <ProjectReference Include="../Extensions/InputSystem/InputSystem.Extensions.csproj" />
+    <ProjectReference Include="../Extensions/UIToolkit/UIToolkit.Extensions.csproj" />
+    <ProjectReference Include="../Extensions/VContainer/VContainer.Extensions.csproj" />
+    <ProjectReference Include="../GameSettings/GameSettings.csproj" />
+    <ProjectReference Include="../GameState/GameState.csproj" />
+    <ProjectReference Include="../InputActions/InputActions.csproj" />
+    <ProjectReference Include="../InputProvision/InputProvision.csproj" />
+    <ProjectReference Include="../LevelScore/LevelScore.csproj" />
+    <ProjectReference Include="../LevelState/LevelState.csproj" />
+    <ProjectReference Include="../Mediator/Mediator.csproj" />
+    <ProjectReference Include="../ObjectCollision/ObjectCollision.csproj" />
+    <ProjectReference Include="../ObjectDestruction/ObjectDestruction.csproj" />
+    <ProjectReference Include="../ObjectHealth/ObjectHealth.csproj" />
+    <ProjectReference Include="../Pig/Pig.csproj" />
+    <ProjectReference Include="../Scene/Scene.csproj" />
+    <ProjectReference Include="../Screen/Screen.csproj" />
+    <ProjectReference Include="../Skybox/Skybox.csproj" />
+    <ProjectReference Include="../Slingshot/Slingshot.csproj" />
+    <ProjectReference Include="../UI/UI.csproj" />
+    <ProjectReference Include="../Window/Window.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <UpmProjectReference Include="R3.Unity.gen.csproj" />
+    <UpmProjectReference Include="UniTask.gen.csproj" />
+    <UpmProjectReference Include="VContainer.gen.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="R3.dll">
+      <HintPath>../../../Assets/Packages/R3.1.3.1/lib/net8.0/R3.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

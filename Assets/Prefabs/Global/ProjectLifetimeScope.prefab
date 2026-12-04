@@ -43,7 +43,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f759996662df7af459b4b73b3e3580e1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ProjectLifetimeScope
+  m_EditorClassIdentifier: CompositionRoot::AngryBirds3D.Composition.ProjectLifetimeScope
   parentReference:
     TypeName: 
   autoRun: 1
