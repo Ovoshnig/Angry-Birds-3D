@@ -58,6 +58,10 @@ ExportedObj/
 *.opendb
 *.VC.db
 
+# R3 plugin files
+/Packages/com.cysharp.r3/Runtime/Plugins/R3.dll
+/Packages/com.cysharp.r3/Runtime/Plugins/R3.dll.meta
+
 # Unity3D generated meta files
 *.pidb.meta
 *.pdb.meta

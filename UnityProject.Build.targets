@@ -1,0 +1,17 @@
+<Project>
+  <ItemGroup>
+    <Reference Remove="R3.dll" />
+  </ItemGroup>
+  <Target Name="ExposeR3AssemblyToUnity" AfterTargets="Restore" Condition="'$(MSBuildProjectName)' == 'CompositionRoot'">
+    <PropertyGroup>
+      <_R3NuGetPackageRoot Condition="'$(NuGetPackageRoot)' != ''">$(NuGetPackageRoot)</_R3NuGetPackageRoot>
+      <_R3NuGetPackageRoot Condition="'$(_R3NuGetPackageRoot)' == '' and '$(NUGET_PACKAGES)' != ''">$(NUGET_PACKAGES)\</_R3NuGetPackageRoot>
+      <_R3NuGetPackageRoot Condition="'$(_R3NuGetPackageRoot)' == ''">$([System.Environment]::GetEnvironmentVariable('USERPROFILE'))\.nuget\packages\</_R3NuGetPackageRoot>
+      <_R3NuGetAssembly>$(_R3NuGetPackageRoot)r3\1.3.1\lib\net8.0\R3.dll</_R3NuGetAssembly>
+      <_R3UnityAssembly>$(SolutionDir)Packages\com.cysharp.r3\Runtime\Plugins\R3.dll</_R3UnityAssembly>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(_R3NuGetAssembly)')" Text="The R3 1.3.1 NuGet assembly was not restored: $(_R3NuGetAssembly)" />
+    <MakeDir Directories="$([System.IO.Path]::GetDirectoryName('$(_R3UnityAssembly)'))" />
+    <Copy SourceFiles="$(_R3NuGetAssembly)" DestinationFiles="$(_R3UnityAssembly)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

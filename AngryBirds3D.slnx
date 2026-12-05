@@ -32,7 +32,6 @@
     <Project Path="Library/PackageCache/com.cysharp.unitask@360e370345b9/Runtime/External/TextMeshPro/UniTask.TextMeshPro.gen.csproj" />
     <Project Path="Library/PackageCache/com.cysharp.unitask@360e370345b9/Runtime/Linq/UniTask.Linq.gen.csproj" />
     <Project Path="Library/PackageCache/com.cysharp.unitask@360e370345b9/Runtime/UniTask.gen.csproj" />
-    <Project Path="Library/PackageCache/com.github-glitchenzo.nugetforunity@5e9f9e02b402/Editor/NuGetForUnity.gen.csproj" />
     <Project Path="Library/PackageCache/com.unity.2d.sprite@cb30997e562e/Editor/MeshEditing/Unity.2D.Sprite.MeshEditing.Editor.gen.csproj" />
     <Project Path="Library/PackageCache/com.unity.2d.sprite@cb30997e562e/Editor/Unity.2D.Sprite.Editor.gen.csproj" />
     <Project Path="Library/PackageCache/com.unity.addressables@ae2933303ce8/Editor/AutoGroupGenerator/Unity.AutoGroupGenerator.Editor.gen.csproj" />

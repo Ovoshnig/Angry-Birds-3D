@@ -46,9 +46,7 @@
     <Reference Include="nunit.framework.dll" />
     <Reference Include="Domain_Reload_Analyzer.dll" />
     <Reference Include="UnityPipeline.System.Runtime.CompilerServices.Unsafe.dll" />
-    <Reference Include="NuGetForUnity.PluginAPI.dll" />
     <Reference Include="UnityPipeline.System.Collections.Immutable.dll" />
-    <Reference Include="Newtonsoft.Json.dll" />
     <Reference Include="Mono.Cecil.dll" />
     <Reference Include="UnityPipeline.System.Reflection.Metadata.dll" />
     <Reference Include="UnityPipeline.Microsoft.CodeAnalysis.dll" />
