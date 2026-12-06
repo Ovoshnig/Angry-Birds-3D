@@ -10,7 +10,7 @@ public class WindowResumeButtonViewMediator(WindowBase window, ResumeButtonView 
     protected override void OnViewEnabled(ResumeButtonView view, CompositeDisposable viewDisposables)
     {
         view.Clicked
-            .Subscribe(_ => _window.TryClose())
+            .Subscribe(_window, static (_, window) => window.TryClose())
             .AddTo(viewDisposables);
     }
 }

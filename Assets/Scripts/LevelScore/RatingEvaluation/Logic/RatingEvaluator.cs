@@ -23,7 +23,8 @@ public sealed class RatingEvaluator(ScoreModel scoreModel, RatingSettings rating
 
         int oneStarThreshold = maxScore / _ratingSettings.MaxStarCount;
         int starCount = Mathf.FloorToInt(_scoreModel.Score.CurrentValue / oneStarThreshold);
-        int clampedStarCount = Mathf.Clamp(starCount, _ratingSettings.MinStarCount, _ratingSettings.MaxStarCount);
+        int clampedStarCount = Mathf.Clamp(starCount, _ratingSettings.MinStarCount,
+            _ratingSettings.MaxStarCount);
         _rating.Value = clampedStarCount;
     }
 }

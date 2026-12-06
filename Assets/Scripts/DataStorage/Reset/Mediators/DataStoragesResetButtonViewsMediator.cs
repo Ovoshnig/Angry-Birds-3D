@@ -19,7 +19,7 @@ public class DataStoragesResetButtonViewsMediator(IReadOnlyList<DataStorageServi
             return;
 
         view.Clicked
-            .Subscribe(_ => dataStorage.ResetData())
+            .Subscribe(dataStorage, static (_, dataStorage) => dataStorage.ResetData())
             .AddTo(viewDisposables);
     }
 }

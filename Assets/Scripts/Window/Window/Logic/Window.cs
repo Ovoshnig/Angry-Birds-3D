@@ -17,12 +17,12 @@ public abstract class Window(WindowInputProvider inputProvider, WindowTracker wi
     public virtual void Start()
     {
         GetToggleWindowPressedProperty(_inputProvider)
-            .Where(isPressed => isPressed)
+            .Where(static isPressed => isPressed)
             .Subscribe(_ => Toggle())
             .AddTo(_disposables);
 
         _inputProvider.CloseCurrentPressed
-            .Where(isPressed => isPressed)
+            .Where(static isPressed => isPressed)
             .Subscribe(_ => TryClose())
             .AddTo(_disposables);
     }

@@ -10,11 +10,11 @@ public class PauseMenuWindowButtonViewMediator(PauseMenuWindow pauseMenuWindow, 
     protected override void OnViewEnabled(PauseButtonView view, CompositeDisposable viewDisposables)
     {
         _pauseMenuWindow.IsOpen
-            .Subscribe(isOpen => view.SetInteractable(!isOpen))
+            .Subscribe(view, static (isOpen, view) => view.SetInteractable(!isOpen))
             .AddTo(viewDisposables);
 
         view.Clicked
-            .Subscribe(_ => _pauseMenuWindow.TryOpen())
+            .Subscribe(_pauseMenuWindow, static (_, pauseMenuWindow) => pauseMenuWindow.TryOpen())
             .AddTo(viewDisposables);
     }
 }

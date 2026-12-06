@@ -50,7 +50,7 @@ public sealed class BirdPowerActivator(BirdFlyer birdFlyer, BirdInputProvider in
     {
         _inputProvider.UsePowerPressed
             .Pairwise()
-            .Where(isPressed => !isPressed.Previous && isPressed.Current)
+            .Where(static isPressed => !isPressed.Previous && isPressed.Current)
             .Take(1)
             .Subscribe(_ => ActivatePower(birdEntityView))
             .AddTo(_inputDisposables);

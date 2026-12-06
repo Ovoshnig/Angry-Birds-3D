@@ -5,8 +5,8 @@ public static class ParabolicTrajectory
     private const float OffsetMultiplier = 4f;
     private const float PeakProgressDivider = 8f;
 
-    public static float CalculateOffset(float height, float progress) =>
-        OffsetMultiplier * height * progress * (1f - progress);
+    public static float CalculateOffset(float height, float progress) => OffsetMultiplier * height * progress
+        * (1f - progress);
 
     public static float CalculatePeakProgress(float startY, float endY, float jumpHeight)
     {

@@ -27,9 +27,9 @@ public sealed class SlingshotShooter : IStartable, IDisposable, ITickable
 
         DraggingStarted = _currentState
             .Pairwise()
-            .Where(pair => pair.Previous != SlingshotState.Dragging
+            .Where(static pair => pair.Previous != SlingshotState.Dragging
                 && pair.Current == SlingshotState.Dragging)
-            .Select(_ => CurrentBird)
+            .Select(this, static (_, self) => self.CurrentBird)
             .Share();
     }
 
@@ -100,7 +100,7 @@ public sealed class SlingshotShooter : IStartable, IDisposable, ITickable
             .AddTo(_disposables);
 
         _inputProvider.DragInput
-            .Subscribe(input => _isDragInput = input != Vector2.zero)
+            .Subscribe(this, static (input, self) => self._isDragInput = input != Vector2.zero)
             .AddTo(_disposables);
     }
 

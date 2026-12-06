@@ -17,7 +17,7 @@ public sealed class LevelIndexView : UIView
     private void Start()
     {
         _buttonView.IsInteractable
-            .Subscribe(isInteractable => _text.enabled = isInteractable)
+            .Subscribe(_text, static (isInteractable, text) => text.enabled = isInteractable)
             .AddTo(this);
     }
 

@@ -13,10 +13,6 @@ public sealed class GamePauser : IDisposable
     public void SetPause(bool isPaused)
     {
         _isPaused.Value = isPaused;
-
-        if (isPaused)
-            Time.timeScale = 0f;
-        else
-            Time.timeScale = 1f;
+        Time.timeScale = isPaused ? 0f : 1f;
     }
 }

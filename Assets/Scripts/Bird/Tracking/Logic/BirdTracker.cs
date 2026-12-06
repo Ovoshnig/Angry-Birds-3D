@@ -13,8 +13,7 @@ public sealed class BirdTracker : IStartable, IDisposable
     private readonly ReactiveProperty<int> _unlaunchedBirdCount = new();
     private readonly CompositeDisposable _disposables = [];
 
-    public BirdTracker(BirdFlyer birdFlyer,
-        BirdDestroyer birdDestroyer,
+    public BirdTracker(BirdFlyer birdFlyer, BirdDestroyer birdDestroyer,
         IReadOnlyList<BirdEntityView> birdEntityViews)
     {
         _birdFlyer = birdFlyer;
@@ -23,7 +22,7 @@ public sealed class BirdTracker : IStartable, IDisposable
         _unlaunchedBirdCount.Value = birdEntityViews.Count;
 
         BirdsLeft = _birdCount
-            .Where(count => count == 0)
+            .Where(static count => count == 0)
             .Take(1)
             .AsUnitObservable()
             .Share();
@@ -38,11 +37,11 @@ public sealed class BirdTracker : IStartable, IDisposable
     public void Start()
     {
         _birdFlyer.FlightStarted
-            .Subscribe(_ => _unlaunchedBirdCount.Value--)
+            .Subscribe(_unlaunchedBirdCount, static (_, unlaunchedBirdCount) => unlaunchedBirdCount.Value--)
             .AddTo(_disposables);
 
         _birdDestroyer.Destroyed
-            .Subscribe(_ => _birdCount.Value--)
+            .Subscribe(_birdCount, static (_, birdCount) => birdCount.Value--)
             .AddTo(_disposables);
     }
 

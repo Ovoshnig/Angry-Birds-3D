@@ -10,12 +10,12 @@ public class InputActionsSceneSwitchMediator(InputActions inputActions, SceneSwi
     protected override void Bind(CompositeDisposable disposables)
     {
         _sceneSwitch.IsSceneLoading
-            .Subscribe(isLoading =>
+            .Subscribe(_inputActions, static (isLoading, inputActions) =>
             {
                 if (isLoading)
-                    _inputActions.Disable();
+                    inputActions.Disable();
                 else
-                    _inputActions.Enable();
+                    inputActions.Enable();
             })
             .AddTo(disposables);
     }

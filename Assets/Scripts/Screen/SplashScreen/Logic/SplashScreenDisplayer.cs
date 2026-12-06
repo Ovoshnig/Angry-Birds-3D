@@ -17,9 +17,9 @@ public sealed class SplashScreenDisplayer(ScreenInputProvider screenInputProvide
     public void Start()
     {
         _screenInputProvider.SkipSplashImagePressed
-            .Where(isPressed => isPressed)
+            .Where(static isPressed => isPressed)
             .Take(1)
-            .Subscribe(_ => Stop())
+            .Subscribe(static _ => Stop())
             .AddTo(_disposables);
 
         DisplayAsync().Forget();

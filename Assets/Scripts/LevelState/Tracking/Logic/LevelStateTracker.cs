@@ -13,32 +13,33 @@ public sealed class LevelStateTracker : IPostStartable, IDisposable
     {
         Observable<Unit> clearedSource = Observable.Merge(
             activityTracker.CalmedDown
-                .Where(_ => !pigTracker.AnyPigs),
+                .Where(pigTracker, static (_, pigTracker) => !pigTracker.AnyPigs),
             pigTracker.PigsLeft
-                .Where(_ => !activityTracker.IsActive.CurrentValue));
+                .Where(activityTracker, static (_, activityTracker) =>
+                    !activityTracker.IsActive.CurrentValue));
 
         Observable<Unit> failedSource = birdTracker.BirdsLeft
-            .Where(_ => pigTracker.AnyPigs);
+            .Where(pigTracker, static (_, pigTracker) => pigTracker.AnyPigs);
 
         Observable<bool> result = Observable.Merge(
-                clearedSource.Select(_ => true),
-                failedSource.Select(_ => false))
+                clearedSource.Select(static _ => true),
+                failedSource.Select(static _ => false))
             .Take(1)
             .Share();
 
         MovedToNext = Observable.Merge(
             startCameraSwitch.Completed,
             activityTracker.CalmedDown
-                .Where(_ => pigTracker.AnyPigs && birdTracker.AnyUnlaunchedBirds))
+                .Where(pigTracker_ => pigTracker.AnyPigs && birdTracker.AnyUnlaunchedBirds))
             .TakeUntil(result)
             .Share();
 
         Cleared = result
-            .Where(isCleared => isCleared)
+            .Where(static isCleared => isCleared)
             .AsUnitObservable();
 
         Failed = result
-            .Where(isCleared => !isCleared)
+            .Where(static isCleared => !isCleared)
             .AsUnitObservable();
 
         Completed = result.AsUnitObservable();

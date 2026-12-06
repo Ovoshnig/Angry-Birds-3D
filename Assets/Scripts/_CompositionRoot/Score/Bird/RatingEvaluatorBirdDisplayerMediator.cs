@@ -12,7 +12,7 @@ public class RatingEvaluatorBirdDisplayerMediator(RatingEvaluator ratingEvaluato
     protected override void Bind(CompositeDisposable disposables)
     {
         _birdPointsDisplayer.SequenceDisplayCompleted
-            .Subscribe(_ => _ratingEvaluator.Evaluate())
+            .Subscribe(_ratingEvaluator, static (_, ratingEvaluator) => ratingEvaluator.Evaluate())
             .AddTo(disposables);
     }
 }

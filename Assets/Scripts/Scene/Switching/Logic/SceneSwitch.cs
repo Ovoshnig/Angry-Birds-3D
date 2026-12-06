@@ -59,7 +59,8 @@ public sealed class SceneSwitch(SceneSettings sceneSettings) : IStartable, IDisp
                 Time.unscaledDeltaTime * _sceneSettings.InterpolationSpeed);
             _loadingProgress.Value = currentProgress;
 
-            if (SceneSwitchingConstants.ProgressMax - currentProgress < SceneSwitchingConstants.ProgressCompletionThreshold)
+            if (SceneSwitchingConstants.ProgressMax - currentProgress
+                < SceneSwitchingConstants.ProgressCompletionThreshold)
             {
                 _loadingProgress.Value = SceneSwitchingConstants.ProgressMax;
                 operation.allowSceneActivation = true;

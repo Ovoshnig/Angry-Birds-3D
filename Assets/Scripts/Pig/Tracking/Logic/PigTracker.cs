@@ -22,7 +22,7 @@ public sealed class PigTracker : IStartable, IDisposable
         _pigCount.Value = pigEntityViews.Count;
 
         PigsLeft = _pigCount
-            .Where(count => count == 0)
+            .Where(static count => count == 0)
             .AsUnitObservable()
             .Share();
     }

@@ -6,8 +6,8 @@ public class SlingshotInputProvider : InputProvider<InputActions.SlingshotAction
 {
     public SlingshotInputProvider(InputActions inputActions) : base(inputActions.Slingshot)
     {
-        LeftButtonPressed = ObserveButton(a => a.LeftButton);
-        DragInput = ObserveValue<Vector2>(a => a.Drag);
+        LeftButtonPressed = ObserveButton(static a => a.LeftButton);
+        DragInput = ObserveValue<Vector2>(static a => a.Drag);
     }
 
     public ReadOnlyReactiveProperty<bool> LeftButtonPressed { get; }

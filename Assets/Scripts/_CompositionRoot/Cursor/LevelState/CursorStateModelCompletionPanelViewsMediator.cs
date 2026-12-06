@@ -15,7 +15,8 @@ public class CursorStateModelCompletionPanelViewsMediator(CursorStateModel curso
         foreach (var panelView in _completionPanelViews)
         {
             panelView.Shown
-                .Subscribe(_ => _cursorStateModel.SetState(CursorState.UIHover))
+                .Subscribe(_cursorStateModel, static (_, cursorStateModel) => cursorStateModel.SetState(
+                    CursorState.UIHover))
                 .AddTo(disposables);
         }
     }

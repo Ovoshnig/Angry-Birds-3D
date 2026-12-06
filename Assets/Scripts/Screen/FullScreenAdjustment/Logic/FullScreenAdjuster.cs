@@ -16,7 +16,7 @@ public sealed class FullScreenAdjuster(ScreenInputProvider screenInputProvider) 
         _isFullScreen.Value = UnityScreen.fullScreen;
 
         _screenInputProvider.ToggleFullScreenPressed
-            .Where(isPressed => isPressed)
+            .Where(static isPressed => isPressed)
             .Subscribe(_ => ToggleFullScreen())
             .AddTo(_disposables);
     }

@@ -13,14 +13,15 @@ public class CameraSwitchViewLevelTrackerMediator(CameraSwitchView cameraSwitchV
     protected override void Bind(CompositeDisposable disposables)
     {
         _levelStateTracker.MovedToNext
-            .Subscribe(_ => _cameraSwitchView.SwitchToGeneralAsync().Forget())
+            .Subscribe(_cameraSwitchView, static (_, cameraSwitchView) => cameraSwitchView
+                .SwitchToGeneralAsync().Forget())
             .AddTo(disposables);
 
         _levelStateTracker.Completed
-            .Subscribe(_ =>
+            .Subscribe(_cameraSwitchView, static (_, cameraSwitchView) =>
             {
-                _cameraSwitchView.SwitchToSlingshotAsync().Forget();
-                _cameraSwitchView.StopSwitching();
+                cameraSwitchView.SwitchToSlingshotAsync().Forget();
+                cameraSwitchView.StopSwitching();
             })
             .AddTo(disposables);
     }

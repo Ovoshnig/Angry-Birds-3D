@@ -29,9 +29,7 @@ public class SkyboxRotator : IStartable
         if (randomDirection == 1)
             (startValue, endValue) = (endValue, startValue);
 
-        float randomDegree = Mathf.Lerp(
-            SkyboxRotationConstants.MinValue,
-            SkyboxRotationConstants.MaxValue,
+        float randomDegree = Mathf.Lerp(SkyboxRotationConstants.MinValue, SkyboxRotationConstants.MaxValue,
             (float)_random.NextDouble());
 
         LMotion.Create(startValue, endValue, _skyboxSettings.LoopDuration)

@@ -1,5 +1,4 @@
 using Ovoshnig.DataStorage.Storage;
-using Ovoshnig.GameSettings;
 using AudioSettings = Ovoshnig.GameSettings.AudioSettings;
 
 namespace Ovoshnig.Audio.Tuning;

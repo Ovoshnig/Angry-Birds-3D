@@ -5,7 +5,7 @@ public class GameQuitterButtonViewMediator(GameQuitButtonView view) : UIViewMedi
     protected override void OnViewEnabled(GameQuitButtonView view, CompositeDisposable viewDisposables)
     {
         view.Clicked
-            .Subscribe(_ => GameQuitter.Quit())
+            .Subscribe(static _ => GameQuitter.Quit())
             .AddTo(viewDisposables);
     }
 }

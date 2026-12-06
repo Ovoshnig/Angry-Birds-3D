@@ -10,7 +10,8 @@ public class SceneSwitchPanelsMediator(SceneSwitch sceneSwitch, IReadOnlyList<Sc
     protected override void OnViewEnabled(SceneSwitchPanelView view, CompositeDisposable viewDisposables)
     {
         view.NavigationRequested
-            .Subscribe(request => _sceneSwitch.LoadSceneAsync(request.Type, request.Index).Forget())
+            .Subscribe(_sceneSwitch, static (request, sceneSwitch) => sceneSwitch.LoadSceneAsync(request.Type,
+                request.Index).Forget())
             .AddTo(viewDisposables);
     }
 }

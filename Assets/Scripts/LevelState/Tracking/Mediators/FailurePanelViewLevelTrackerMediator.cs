@@ -17,7 +17,8 @@ public class FailurePanelViewLevelTrackerMediator(FailurePanelView failurePanelV
         _failurePanelView.Hide();
 
         _levelStateTracker.Failed
-            .SubscribeAwait(async (_, token) => await OnLevelFailedAsync(token), AwaitOperation.Drop)
+            .SubscribeAwait(this, static async (_, mediator, token) =>
+                await mediator.OnLevelFailedAsync(token), AwaitOperation.Drop)
             .AddTo(disposables);
     }
 

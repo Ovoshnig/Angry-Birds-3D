@@ -13,12 +13,12 @@ public class SceneSwitchLoadingScreenViewMediator(SceneSwitch sceneSwitch, Loadi
         base.Bind(disposables);
 
         _sceneSwitch.IsSceneLoading
-            .Subscribe(isLoading =>
+            .Subscribe(_loadingScreenView, static (isLoading, loadingScreenView) =>
             {
                 if (isLoading)
-                    _loadingScreenView.Show();
+                    loadingScreenView.Show();
                 else
-                    _loadingScreenView.Hide();
+                    loadingScreenView.Hide();
             })
             .AddTo(disposables);
     }

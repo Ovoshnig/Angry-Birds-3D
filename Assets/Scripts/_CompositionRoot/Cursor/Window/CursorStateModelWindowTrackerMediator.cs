@@ -12,12 +12,12 @@ public class CursorStateModelWindowTrackerMediator(CursorStateModel cursorStateM
     protected override void Bind(CompositeDisposable disposables)
     {
         _windowTracker.IsOpen
-            .Subscribe(isOpen =>
+            .Subscribe(_cursorStateModel, static (isOpen, cursorStateModel) =>
             {
                 if (isOpen)
-                    _cursorStateModel.SetState(CursorState.UIHover);
+                    cursorStateModel.SetState(CursorState.UIHover);
                 else
-                    _cursorStateModel.SetState(CursorState.GameplayHover);
+                    cursorStateModel.SetState(CursorState.GameplayHover);
             })
             .AddTo(disposables);
     }

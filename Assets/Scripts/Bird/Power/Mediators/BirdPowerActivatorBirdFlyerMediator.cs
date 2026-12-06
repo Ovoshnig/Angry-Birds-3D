@@ -17,8 +17,8 @@ public class BirdPowerActivatorBirdFlyerMediator(BirdPowerActivator birdPowerAct
     protected override void Bind(CompositeDisposable disposables)
     {
         _birdFlyer.FlightInterrupted
-            .SubscribeAwait(async (birdEntityView, token) =>
-                await OnFlightInterruptedAsync(birdEntityView, token), AwaitOperation.Drop)
+            .SubscribeAwait(this, static async (birdEntityView, mediator, token) =>
+                await mediator.OnFlightInterruptedAsync(birdEntityView, token), AwaitOperation.Drop)
             .AddTo(disposables);
     }
 

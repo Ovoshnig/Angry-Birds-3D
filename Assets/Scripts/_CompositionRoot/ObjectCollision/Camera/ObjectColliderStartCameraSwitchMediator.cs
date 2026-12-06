@@ -12,7 +12,7 @@ public class ObjectColliderStartCameraSwitchMediator(ObjectCollider objectCollid
     protected override void Bind(CompositeDisposable disposables)
     {
         _startCameraSwitch.Completed
-            .Subscribe(_ => _objectCollider.Subscribe())
+            .Subscribe(_objectCollider, static (_, objectCollider) => objectCollider.Subscribe())
             .AddTo(disposables);
     }
 }

@@ -13,8 +13,8 @@ public class InputProviderCloseButtonViewsMediator(UIInputProvider uIInputProvid
     {
         _uiInputProvider.CancelPressed
             .Pairwise()
-            .Where(pressed => !pressed.Previous && pressed.Current)
-            .Subscribe(_ => view.Switch())
+            .Where(static pressed => !pressed.Previous && pressed.Current)
+            .Subscribe(view, static (_, view) => view.Switch())
             .AddTo(viewDisposables);
     }
 }

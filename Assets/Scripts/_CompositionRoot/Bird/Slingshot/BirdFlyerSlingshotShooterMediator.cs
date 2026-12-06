@@ -13,7 +13,8 @@ public class BirdFlyerSlingshotShooterMediator(BirdFlyer birdFlyer, SlingshotSho
     protected override void Bind(CompositeDisposable disposables)
     {
         _slingshotShooter.Shot
-            .Subscribe(birdRigidbody => _birdFlyer.StartFlight(birdRigidbody.GetComponent<BirdEntityView>()))
-        .AddTo(disposables);
+            .Subscribe(_birdFlyer, static (birdRigidbody, birdFlyer) => birdFlyer.StartFlight(birdRigidbody
+                .GetComponent<BirdEntityView>()))
+            .AddTo(disposables);
     }
 }

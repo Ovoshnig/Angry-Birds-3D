@@ -1,7 +1,6 @@
 using AngryBirds3D.LevelScore.RatingEvaluation;
 using Cysharp.Threading.Tasks;
 using LitMotion;
-using System.Linq;
 using UnityEngine.UIElements;
 
 namespace AngryBirds3D.LevelScore.RecordRating;

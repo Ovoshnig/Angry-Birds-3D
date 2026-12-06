@@ -15,8 +15,8 @@ public class WindowView : MonoBehaviour
                 _isActive = new ReactiveProperty<bool>();
 
                 Observable
-                    .EveryValueChanged(gameObject, g => g != null && g.activeSelf)
-                    .Subscribe(activeSelf => _isActive.Value = activeSelf)
+                    .EveryValueChanged(gameObject, static g => g != null && g.activeSelf)
+                    .Subscribe(_isActive, static (activeSelf, isActive) => isActive.Value = activeSelf)
                     .RegisterTo(destroyCancellationToken);
             }
 

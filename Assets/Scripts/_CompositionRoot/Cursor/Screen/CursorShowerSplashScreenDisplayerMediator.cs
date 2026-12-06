@@ -11,7 +11,7 @@ public class CursorShowerSplashScreenDisplayerMediator(SplashScreenDisplayer spl
     protected override void Bind(CompositeDisposable disposables)
     {
         _splashScreenDisplayer.IsPlaying
-            .Subscribe(isPlaying => CursorShower.SetShowing(!isPlaying))
+            .Subscribe(static isPlaying => CursorShower.SetShowing(!isPlaying))
             .AddTo(disposables);
     }
 }

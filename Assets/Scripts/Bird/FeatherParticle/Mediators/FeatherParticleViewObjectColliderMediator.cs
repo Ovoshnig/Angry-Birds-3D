@@ -13,7 +13,7 @@ public class FeatherParticleViewObjectColliderMediator(FeatherParticleView feath
     protected override void Bind(CompositeDisposable disposables)
     {
         _objectCollider.Collided
-            .Where(data => data.EntityView is BirdEntityView)
+            .Where(static data => data.EntityView is BirdEntityView)
             .Subscribe(OnCollided)
             .AddTo(disposables);
     }

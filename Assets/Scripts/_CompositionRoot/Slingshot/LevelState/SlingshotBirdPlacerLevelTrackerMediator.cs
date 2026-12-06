@@ -19,7 +19,8 @@ public class SlingshotBirdPlacerLevelTrackerMediator(SlingshotBirdPlacer slingsh
     protected override void Bind(CompositeDisposable disposables)
     {
         _levelStateTracker.MovedToNext
-            .SubscribeAwait(async (_, token) => await OnMovedToNextAsync(token), AwaitOperation.Drop)
+            .SubscribeAwait(this, static async (_, mediator, token) =>
+                await mediator.OnMovedToNextAsync(token), AwaitOperation.Drop)
             .AddTo(disposables);
     }
 

@@ -12,7 +12,8 @@ public class PointsPoolBirdDisplayerMediator(PointsObjectPool pointsObjectPool,
     protected override void Bind(CompositeDisposable disposables)
     {
         _birdPointsDisplayer.PointsDisplayStarted
-            .Subscribe(data => _pointsObjectPool.ShowPoints(data.Position, data.PointsSettings))
+            .Subscribe(_pointsObjectPool, static (data, pointsObjectPool) => pointsObjectPool.ShowPoints(
+                data.Position, data.PointsSettings))
             .AddTo(disposables);
     }
 }

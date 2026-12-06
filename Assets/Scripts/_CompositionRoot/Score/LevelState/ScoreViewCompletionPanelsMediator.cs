@@ -13,7 +13,7 @@ public class ScoreViewCompletionPanelsMediator(ScoreView scoreView, ClearingPane
     protected override void Bind(CompositeDisposable disposables)
     {
         Observable.Merge(_clearingPanelView.Shown, _failurePanelView.Shown)
-            .Subscribe(_ => _scoreView.gameObject.SetActive(false))
+            .Subscribe(_scoreView, static (_, scoreView) => scoreView.gameObject.SetActive(false))
             .AddTo(disposables);
     }
 }

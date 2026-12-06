@@ -8,7 +8,7 @@ public class SocialLinkOpenerButtonViewsMediator(IReadOnlyList<SocialLinkButtonV
     protected override void OnViewEnabled(SocialLinkButtonView view, CompositeDisposable viewDisposables)
     {
         view.Clicked
-            .Subscribe(_ => Application.OpenURL(view.Url))
+            .Subscribe(view, static (_, view) => Application.OpenURL(view.Url))
             .AddTo(viewDisposables);
     }
 }

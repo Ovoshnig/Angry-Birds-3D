@@ -19,21 +19,21 @@ public sealed class BirdDestroyer(ObjectCollider objectCollider, BirdSettings bi
     public void Start()
     {
         _objectCollider.Collided
-            .Where(data => data.EntityView is BirdEntityView entityView
+            .Where(static data => data.EntityView is BirdEntityView entityView
                 && !entityView.DestroyerView.IsDestroying)
-            .Select(data => data.EntityView as BirdEntityView)
-            .Do(entityView =>
+            .Select(static data => data.EntityView as BirdEntityView)
+            .Do(_destructionStarted, static (entityView, destructionStarted) =>
             {
                 entityView.DestroyerView.StartDestroying();
-                _destructionStarted.OnNext(entityView);
+                destructionStarted.OnNext(entityView);
             })
             .Delay(TimeSpan.FromSeconds(_birdSettings.DestructionDelay), UnityTimeProvider.Update)
-            .Subscribe(entityView =>
+            .Subscribe(_destroyed, static (entityView, destroyed) =>
             {
                 if (entityView != null)
                 {
                     entityView.DestroyerView.Destroy();
-                    _destroyed.OnNext(entityView);
+                    destroyed.OnNext(entityView);
                 }
             })
             .AddTo(_disposables);

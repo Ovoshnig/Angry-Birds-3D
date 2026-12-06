@@ -12,7 +12,7 @@ public class LevelTrackerPauseButtonViewMediator(LevelStateTracker levelStateTra
     protected override void OnViewEnabled(PauseButtonView view, CompositeDisposable viewDisposables)
     {
         _levelStateTracker.Completed
-            .Subscribe(_ => view.gameObject.SetActive(false))
+            .Subscribe(view, static (_, view) => view.gameObject.SetActive(false))
             .AddTo(viewDisposables);
     }
 }

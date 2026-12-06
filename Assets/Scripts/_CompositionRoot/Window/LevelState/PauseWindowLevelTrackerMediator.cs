@@ -12,7 +12,7 @@ public class PauseWindowLevelTrackerMediator(PauseMenuWindow pauseMenuWindow,
     protected override void Bind(CompositeDisposable disposables)
     {
         _levelStateTracker.Completed
-            .Subscribe(_ => _pauseMenuWindow.StopToggling())
+            .Subscribe(_pauseMenuWindow, static (_, pauseMenuWindow) => pauseMenuWindow.StopToggling())
             .AddTo(disposables);
     }
 }

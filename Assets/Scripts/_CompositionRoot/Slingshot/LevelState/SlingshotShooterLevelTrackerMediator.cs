@@ -13,7 +13,7 @@ public class SlingshotShooterLevelTrackerMediator(SlingshotShooter slingshotShoo
     protected override void Bind(CompositeDisposable disposables)
     {
         _levelStateTracker.Completed
-            .Subscribe(_ => _slingshotShooter.StopShooting())
+            .Subscribe(_slingshotShooter, static (_, slingshotShooter) => slingshotShooter.StopShooting())
             .AddTo(disposables);
     }
 }

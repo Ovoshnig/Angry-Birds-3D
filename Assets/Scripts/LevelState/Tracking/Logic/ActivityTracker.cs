@@ -21,7 +21,7 @@ public sealed class ActivityTracker : IStartable, IDisposable
 
         CalmedDown = _isActive
             .Pairwise()
-            .Where(isActive => isActive.Previous && !isActive.Current)
+            .Where(static isActive => isActive.Previous && !isActive.Current)
             .AsUnitObservable()
             .Share();
     }
@@ -47,7 +47,7 @@ public sealed class ActivityTracker : IStartable, IDisposable
         _isActive.Value = true;
 
         _objectCollider.Collided
-            .Select(data => Unit.Default)
+            .AsUnitObservable()
             .Prepend(Unit.Default)
             .Timeout(TimeSpan.FromSeconds(_stateTrackingSettings.ActivityTimeout))
             .Subscribe(onNext: delegate { },

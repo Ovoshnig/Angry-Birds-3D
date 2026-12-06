@@ -15,7 +15,7 @@ public class MusicPlayerMediator(MusicPlayer musicPlayer, MusicPlayerView musicP
             .AddTo(disposables);
 
         _musicPlayer.PlaybackEnded
-            .Subscribe(_ => _musicPlayerView.Stop())
+            .Subscribe(_musicPlayerView, static (_, musicPlayerView) => musicPlayerView.Stop())
             .AddTo(disposables);
     }
 }

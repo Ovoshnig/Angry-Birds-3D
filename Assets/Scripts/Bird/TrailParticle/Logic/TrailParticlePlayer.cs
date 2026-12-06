@@ -18,11 +18,8 @@ public sealed class TrailParticlePlayer : IStartable, IDisposable
     private readonly List<TrailParticleView> _previousParticles = [];
     private readonly CompositeDisposable _disposables = [];
 
-    public TrailParticlePlayer(BirdFlyer birdFlyer,
-        BirdPowerActivator birdPowerActivator,
-        SplitInto3BirdPower splitInto3Power,
-        TrailParticleView particlePrefab,
-        TrailParticleSettings settings)
+    public TrailParticlePlayer(BirdFlyer birdFlyer, BirdPowerActivator birdPowerActivator,
+        SplitInto3BirdPower splitInto3Power, TrailParticleView particlePrefab, TrailParticleSettings settings)
     {
         _birdFlyer = birdFlyer;
         _birdPowerActivator = birdPowerActivator;
@@ -58,7 +55,7 @@ public sealed class TrailParticlePlayer : IStartable, IDisposable
             .AddTo(_disposables);
 
         _birdPowerActivator.Activated
-            .Where(entityView => entityView.PowerView.HasPowerParticle)
+            .Where(static entityView => entityView.PowerView.HasPowerParticle)
             .Subscribe(_ => PlayPowerParticle())
             .AddTo(_disposables);
 

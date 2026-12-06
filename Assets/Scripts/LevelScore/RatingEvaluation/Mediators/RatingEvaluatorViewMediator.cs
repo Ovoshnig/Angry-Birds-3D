@@ -10,8 +10,8 @@ public class RatingEvaluatorViewMediator(RatingEvaluator evaluator, RatingEvalua
     protected override void OnViewEnabled(RatingEvaluatorView view, CompositeDisposable viewDisposables)
     {
         _evaluator.Rating
-            .Where(count => count > 0)
-            .Subscribe(rating => view.ShowStarAsync(rating).Forget())
+            .Where(static count => count > 0)
+            .Subscribe(view, static (rating, view) => view.ShowStarAsync(rating).Forget())
             .AddTo(viewDisposables);
     }
 }

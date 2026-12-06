@@ -14,7 +14,7 @@ public class ClearingPanelViewBirdPointsDisplayerMediator(ClearingPanelView clea
         _clearingPanelView.Hide();
 
         _birdPointsDisplayer.SequenceDisplayCompleted
-            .Subscribe(_ => _clearingPanelView.Show())
+            .Subscribe(_clearingPanelView, static (_, clearingPanelView) => clearingPanelView.Show())
             .AddTo(disposables);
     }
 }

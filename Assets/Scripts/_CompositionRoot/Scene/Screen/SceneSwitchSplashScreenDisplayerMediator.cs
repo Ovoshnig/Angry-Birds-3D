@@ -14,8 +14,9 @@ public class SceneSwitchSplashScreenDisplayerMediator(SceneSwitch sceneSwitch,
     {
         _splashScreenDisplayer.IsPlaying
             .Pairwise()
-            .Where(isPlaying => isPlaying.Previous && !isPlaying.Current)
-            .Subscribe(_ => _sceneSwitch.LoadSceneAsync(SceneNavigationType.MainMenu).Forget())
+            .Where(static isPlaying => isPlaying.Previous && !isPlaying.Current)
+            .Subscribe(_sceneSwitch, static (_, sceneSwitch) => sceneSwitch.LoadSceneAsync(
+                SceneNavigationType.MainMenu).Forget())
             .AddTo(disposables);
     }
 }

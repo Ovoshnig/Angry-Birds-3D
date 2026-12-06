@@ -106,8 +106,7 @@ public static class MediatorCodeTemplate
 
     private static string GetParamName(string typeName) => ToCamelCase(typeName);
 
-    private static string ToCamelCase(string typeName, string prefix = "") =>
-        string.IsNullOrEmpty(typeName)
-            ? string.Empty
-            : prefix + char.ToLowerInvariant(typeName[0]) + typeName[1..];
+    private static string ToCamelCase(string typeName, string prefix = "") => string.IsNullOrEmpty(typeName)
+        ? string.Empty
+        : prefix + char.ToLowerInvariant(typeName[0]) + typeName[1..];
 }

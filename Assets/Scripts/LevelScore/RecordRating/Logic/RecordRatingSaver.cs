@@ -18,7 +18,7 @@ public sealed class RecordRatingSaver(SaveStorage saveStorage, RatingEvaluator r
     public void Start()
     {
         _ratingEvaluator.Rating
-            .Where(count => count > 0)
+            .Where(static count => count > 0)
             .Subscribe(OnRatingEvaluated)
             .AddTo(_disposables);
     }

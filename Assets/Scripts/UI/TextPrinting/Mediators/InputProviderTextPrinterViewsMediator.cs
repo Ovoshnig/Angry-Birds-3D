@@ -12,8 +12,8 @@ public class InputProviderTextPrinterViewsMediator(UIInputProvider uiInputProvid
     protected override void OnViewEnabled(TextPrinterView view, CompositeDisposable viewDisposables)
     {
         _uiInputProvider.SkipTextPrintingPressed
-            .Where(isPressed => isPressed && view.IsPrinting.CurrentValue)
-            .Subscribe(_ => view.TryCompletePrinting())
+            .Where(view, static (isPressed, view) => isPressed && view.IsPrinting.CurrentValue)
+            .Subscribe(view, static (_, view) => view.TryCompletePrinting())
             .AddTo(viewDisposables);
     }
 }

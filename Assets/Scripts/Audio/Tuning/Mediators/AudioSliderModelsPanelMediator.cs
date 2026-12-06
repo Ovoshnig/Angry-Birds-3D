@@ -19,9 +19,9 @@ public class AudioSliderModelsPanelMediator(IReadOnlyList<AudioSliderModel> slid
         }
 
         view.ValueChanged
-            .Subscribe(change =>
+            .Subscribe(_sliderModels, static (change, sliderModels) =>
             {
-                AudioSliderModel model = _sliderModels.FirstOrDefault(m => m.Channel == change.Channel);
+                AudioSliderModel model = sliderModels.FirstOrDefault(m => m.Channel == change.Channel);
                 model?.SetClampedValue(change.Value);
             })
             .AddTo(viewDisposables);

@@ -6,8 +6,8 @@ public class ScreenInputProvider : InputProvider<InputActions.ScreenActions>
 {
     public ScreenInputProvider(InputActions inputActions) : base(inputActions.Screen)
     {
-        ToggleFullScreenPressed = ObserveButton(a => a.ToggleFullScreen);
-        SkipSplashImagePressed = ObserveButton(a => a.SkipSplashImage);
+        ToggleFullScreenPressed = ObserveButton(static a => a.ToggleFullScreen);
+        SkipSplashImagePressed = ObserveButton(static a => a.SkipSplashImage);
     }
 
     public ReadOnlyReactiveProperty<bool> ToggleFullScreenPressed { get; }

@@ -59,8 +59,7 @@ public sealed class MusicPlayer(MusicQueue<object> musicQueue, IClipLoader clipL
         }
     }
 
-    private async UniTask PlayMusicAsync(IEnumerable<object> clipKeys,
-        CancellationToken token)
+    private async UniTask PlayMusicAsync(IEnumerable<object> clipKeys, CancellationToken token)
     {
         _musicQueue.Clear();
 

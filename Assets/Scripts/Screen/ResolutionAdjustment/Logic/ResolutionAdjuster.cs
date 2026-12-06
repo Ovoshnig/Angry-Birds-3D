@@ -37,7 +37,8 @@ public sealed class ResolutionAdjuster : IStartable, IDisposable
         }
 
         ResolutionData resolution = Resolutions[index];
-        UnityScreen.SetResolution(resolution.Width, resolution.Height, UnityScreen.fullScreenMode, resolution.RefreshRate);
+        UnityScreen.SetResolution(resolution.Width, resolution.Height, UnityScreen.fullScreenMode,
+            resolution.RefreshRate);
         _currentResolutionIndex.Value = index;
     }
 

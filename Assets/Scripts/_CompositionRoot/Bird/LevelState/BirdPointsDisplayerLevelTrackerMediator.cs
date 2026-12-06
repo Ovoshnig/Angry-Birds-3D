@@ -23,7 +23,8 @@ public class BirdPointsDisplayerLevelTrackerMediator(BirdPointsDisplayer birdPoi
     protected override void Bind(CompositeDisposable disposables)
     {
         _levelStateTracker.Cleared
-            .SubscribeAwait(async (_, token) => await OnLevelClearedAsync(token), AwaitOperation.Drop)
+            .SubscribeAwait(this, static async (_, mediator, token) =>
+                await mediator.OnLevelClearedAsync(token), AwaitOperation.Drop)
             .AddTo(disposables);
     }
 

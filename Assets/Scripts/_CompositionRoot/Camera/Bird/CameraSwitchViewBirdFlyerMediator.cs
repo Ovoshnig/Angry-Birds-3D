@@ -14,8 +14,9 @@ public class CameraSwitchViewBirdFlyerMediator(CameraSwitchView cameraSwitchView
     protected override void Bind(CompositeDisposable disposables)
     {
         _birdFlyer.BirdCollided
-            .Where(birdEntityView => birdEntityView.PowerView.PowerType != BirdPowerType.EggDropping)
-            .Subscribe(_ => _cameraSwitchView.SwitchToStructureAsync().Forget())
+            .Where(static birdEntityView => birdEntityView.PowerView.PowerType != BirdPowerType.EggDropping)
+            .Subscribe(_cameraSwitchView, static (_, cameraSwitchView) => cameraSwitchView
+                .SwitchToStructureAsync().Forget())
             .AddTo(disposables);
     }
 }

@@ -12,12 +12,12 @@ public class CursorStateModelSlingshotShooterMediator(CursorStateModel cursorSta
     protected override void Bind(CompositeDisposable disposables)
     {
         _slingshotShooter.CurrentState
-            .Subscribe(state =>
+            .Subscribe(_cursorStateModel, static (state, cursorStateModel) =>
             {
                 if (state == SlingshotState.Dragging)
-                    _cursorStateModel.SetState(CursorState.GameplayGrab);
+                    cursorStateModel.SetState(CursorState.GameplayGrab);
                 else if (state == SlingshotState.Idle)
-                    _cursorStateModel.SetState(CursorState.GameplayHover);
+                    cursorStateModel.SetState(CursorState.GameplayHover);
             })
             .AddTo(disposables);
     }

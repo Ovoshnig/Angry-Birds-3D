@@ -10,8 +10,8 @@ public class WhiteBirdAnimatorViewPowerActivatorMediator(BirdPowerActivator bird
     protected override void Bind(CompositeDisposable disposables)
     {
         _birdPowerActivator.Activated
-            .Where(entityView => entityView.PowerView.PowerType == BirdPowerType.EggDropping)
-            .Subscribe(entityView => entityView.AnimatorView.SetTrigger(
+            .Where(static entityView => entityView.PowerView.PowerType == BirdPowerType.EggDropping)
+            .Subscribe(static entityView => entityView.AnimatorView.SetTrigger(
                 BirdAnimationConstants.EggDroppedTriggerId))
             .AddTo(disposables);
     }
