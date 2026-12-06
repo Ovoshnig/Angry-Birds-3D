@@ -1,6 +1,7 @@
 <Project>
   <ItemGroup>
     <Reference Remove="R3.dll" />
+    <Reference Remove="System.ComponentModel.Annotations.dll" />
   </ItemGroup>
   <Target Name="ExposeR3AssemblyToUnity" AfterTargets="Restore" Condition="'$(MSBuildProjectName)' == 'CompositionRoot'">
     <PropertyGroup>
