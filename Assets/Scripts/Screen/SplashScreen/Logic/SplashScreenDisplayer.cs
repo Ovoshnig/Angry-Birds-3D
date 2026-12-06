@@ -48,7 +48,7 @@ public sealed class SplashScreenDisplayer(ScreenInputProvider screenInputProvide
         UnitySplashScreen.Draw();
         _isPlaying.Value = true;
 
-        await UniTask.WaitUntil(() => UnitySplashScreen.isFinished, cancellationToken: _cts.Token);
+        await UniTask.WaitUntil(static () => UnitySplashScreen.isFinished, cancellationToken: _cts.Token);
 
         _isPlaying.Value = false;
     }

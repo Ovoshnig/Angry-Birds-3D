@@ -96,7 +96,8 @@ public class LevelButtonGenerator : UnityEditor.Editor
     private static bool TryDestroyOld(RectTransform parent)
     {
         IEnumerable<RectTransform> children = parent.Cast<RectTransform>();
-        RectTransform invalidChild = children.FirstOrDefault(c => c.GetComponentInChildren<SceneSwitchButtonView>() == null);
+        RectTransform invalidChild = children.FirstOrDefault(static c => c
+            .GetComponentInChildren<SceneSwitchButtonView>() == null);
 
         if (invalidChild != null)
         {

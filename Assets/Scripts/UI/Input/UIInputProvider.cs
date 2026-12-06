@@ -6,9 +6,9 @@ public class UIInputProvider : InputProvider<InputActions.UIActions>
 {
     public UIInputProvider(InputActions inputActions) : base(inputActions.UI)
     {
-        CancelPressed = ObserveButton(a => a.Cancel);
-        ClickPressed = ObserveButton(a => a.Click);
-        SkipTextPrintingPressed = ObserveButton(a => a.SkipTextPrinting);
+        CancelPressed = ObserveButton(static a => a.Cancel);
+        ClickPressed = ObserveButton(static a => a.Click);
+        SkipTextPrintingPressed = ObserveButton(static a => a.SkipTextPrinting);
     }
 
     public ReadOnlyReactiveProperty<bool> CancelPressed { get; }

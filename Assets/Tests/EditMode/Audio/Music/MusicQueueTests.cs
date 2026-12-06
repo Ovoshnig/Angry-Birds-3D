@@ -92,7 +92,7 @@ public sealed class MusicQueueTests
     [Test]
     public void ShuffleClipKeys_PreservesAllElements_AndCount_ForUniqueElements()
     {
-        object[] items = [.. Enumerable.Range(0, 50).Select(_ => new object())];
+        object[] items = [.. Enumerable.Range(0, 50).Select(static _ => new object())];
         _queue.SetClipKeys(items);
 
         _queue.ShuffleClipKeys();
@@ -121,7 +121,7 @@ public sealed class MusicQueueTests
     [Test]
     public void ShuffleClipKeys_DoesNotLoseElements_AfterMultipleShuffles()
     {
-        object[] items = [.. Enumerable.Range(0, 30).Select(_ => new object())];
+        object[] items = [.. Enumerable.Range(0, 30).Select(static _ => new object())];
         _queue.SetClipKeys(items);
 
         for (int i = 0; i < 10; i++)

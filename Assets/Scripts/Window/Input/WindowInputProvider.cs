@@ -6,8 +6,8 @@ public class WindowInputProvider : InputProvider<InputActions.WindowActions>
 {
     public WindowInputProvider(InputActions inputActions) : base(inputActions.Window)
     {
-        CloseCurrentPressed = ObserveButton(a => a.CloseCurrent);
-        TogglePauseMenuPressed = ObserveButton(a => a.TogglePauseMenu);
+        CloseCurrentPressed = ObserveButton(static a => a.CloseCurrent);
+        TogglePauseMenuPressed = ObserveButton(static a => a.TogglePauseMenu);
     }
 
     public ReadOnlyReactiveProperty<bool> CloseCurrentPressed { get; }

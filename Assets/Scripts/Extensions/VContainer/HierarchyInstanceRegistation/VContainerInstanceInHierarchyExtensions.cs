@@ -15,7 +15,7 @@ public static class VContainerInstanceInHierarchyExtensions
             InstanceInHierarchyRegistrationBuilder<T> registrationBuilder = new(
                 lifetimeScope.gameObject.scene);
 
-            builder.RegisterBuildCallback(container => container.Resolve<T>());
+            builder.RegisterBuildCallback(static container => container.Resolve<T>());
             return builder.Register(registrationBuilder);
         }
 
@@ -26,7 +26,7 @@ public static class VContainerInstanceInHierarchyExtensions
             InstancesInHierarchyRegistrationBuilder<T> registrationBuilder = new(
                 lifetimeScope.gameObject.scene);
 
-            builder.RegisterBuildCallback(container => container.Resolve<IReadOnlyList<T>>());
+            builder.RegisterBuildCallback(static container => container.Resolve<IReadOnlyList<T>>());
             return builder.Register(registrationBuilder);
         }
     }

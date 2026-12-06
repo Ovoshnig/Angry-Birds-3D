@@ -8,7 +8,8 @@ public class ResolutionAdjustDropdownView : DropdownView
 {
     public void SetOptions(IReadOnlyList<ResolutionData> resolutions)
     {
-        List<TMP_Dropdown.OptionData> options = [.. resolutions.Select(r => new TMP_Dropdown.OptionData(r.ToString()))];
+        List<TMP_Dropdown.OptionData> options = [.. resolutions.Select(static r =>
+            new TMP_Dropdown.OptionData(r.ToString()))];
 
         SetOptions(options);
     }

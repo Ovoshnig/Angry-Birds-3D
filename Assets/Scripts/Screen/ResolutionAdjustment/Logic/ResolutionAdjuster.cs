@@ -16,7 +16,7 @@ public sealed class ResolutionAdjuster : IStartable, IDisposable
         ResolutionData currentResolution = GetCurrentResolutionData();
 
         Resolutions = [.. UnityScreen.resolutions
-            .Select(r => new ResolutionData(r.width, r.height, r.refreshRateRatio))
+            .Select(static r => new ResolutionData(r.width, r.height, r.refreshRateRatio))
             .Distinct()];
 
         if (!Resolutions.Contains(currentResolution))
