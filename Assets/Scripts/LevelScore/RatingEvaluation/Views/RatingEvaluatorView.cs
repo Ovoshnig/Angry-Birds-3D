@@ -61,7 +61,7 @@ public class RatingEvaluatorView : UIView
 
             _handle = LMotion.Create(0f, -_motionDeltaY, _jumpDuration)
                 .WithEase(_jumpEase)
-                .Bind(y => star.style.translate = new Translate(0, y));
+                .Bind(star, static (y, star) => star.style.translate = new Translate(0, y));
 
             await _handle.ToUniTask(destroyCancellationToken);
 
@@ -69,7 +69,7 @@ public class RatingEvaluatorView : UIView
 
             _handle = LMotion.Create(-_motionDeltaY, 0f, _fallDuration)
                 .WithEase(_fallEase)
-                .Bind(y => star.style.translate = new Translate(0, y));
+                .Bind(star, static (y, star) => star.style.translate = new Translate(0, y));
 
             await _handle.ToUniTask(destroyCancellationToken);
         }

@@ -35,11 +35,13 @@ public sealed class BoostBirdPower(BoostPowerSettings powerSettings) : IBirdPowe
 
         await LMotion.Create(linearVelocity, targetVelocity, _powerSettings.VelocityIncreasingDuration)
             .WithEase(_powerSettings.VelocityIncreasingEase)
-            .Bind(velocity => birdFlyerView.Rigidbody.linearVelocity = velocity)
+            .Bind(birdFlyerView, static (velocity, birdFlyerView) =>
+                birdFlyerView.Rigidbody.linearVelocity = velocity)
             .ToUniTask(_cts.Token);
 
         await LMotion.Create(targetVelocity, targetVelocity, _powerSettings.BoostDuration)
-            .Bind(velocity => birdFlyerView.Rigidbody.linearVelocity = velocity)
+            .Bind(birdFlyerView, static (velocity, birdFlyerView) =>
+                birdFlyerView.Rigidbody.linearVelocity = velocity)
             .ToUniTask(_cts.Token);
     }
 }

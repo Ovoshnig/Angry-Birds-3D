@@ -41,10 +41,10 @@ public class BlockDestroyerView : ObjectDestroyerView
 
         _motionHandles[index] = LMotion.Create(0f, targetRadius, _destructionSettings.Duration)
             .WithEase(_destructionSettings.Ease)
-            .Bind((Target: this, Index: index), (radius, state) =>
+            .Bind((Self: this, Index: index), (radius, state) =>
             {
-                state.Target._hitPoints[state.Index].w = radius;
-                state.Target.ApplyPropertiesToShader();
+                state.Self._hitPoints[state.Index].w = radius;
+                state.Self.ApplyPropertiesToShader();
             })
             .AddTo(this);
     }

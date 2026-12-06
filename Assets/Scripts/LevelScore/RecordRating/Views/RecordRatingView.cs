@@ -61,7 +61,8 @@ public class RecordRatingView : UIView
 
         _handle = LMotion.Create(0f, 1f, _duration)
             .WithEase(Ease.OutExpo)
-            .Bind(alpha => _ratingContainer.style.opacity = alpha);
+            .Bind(_ratingContainer, static (alpha, ratingContainer) =>
+                ratingContainer.style.opacity = alpha);
 
         await _handle.ToUniTask(destroyCancellationToken);
     }

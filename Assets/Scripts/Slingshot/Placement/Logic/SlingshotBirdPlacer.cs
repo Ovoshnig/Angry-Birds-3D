@@ -63,20 +63,22 @@ public sealed class SlingshotBirdPlacer(SlingshotShooter shooter, SlingshotShoot
     private async UniTask PlaySquashAsync(Transform birdTransform, CancellationToken token)
     {
         SphereCollider collider = birdTransform.GetComponent<SphereCollider>();
+        float groundY = collider.bounds.min.y;
 
         Vector3 startPosition = birdTransform.position;
-        float groundY = collider.bounds.min.y;
         float localBottomOffset = startPosition.y - groundY;
+
+        var state = (birdTransform, startPosition, groundY, localBottomOffset);
 
         await LMotion.Create(Vector3.one, _placingSettings.SquashScale, _placingSettings.SquashDuration)
             .WithEase(_placingSettings.SquashEase)
-            .Bind(scale =>
+            .Bind(state, static (scale, state) =>
             {
-                birdTransform.localScale = scale;
+                state.birdTransform.localScale = scale;
 
-                Vector3 position = startPosition;
-                position.y = groundY + (scale.y * localBottomOffset);
-                birdTransform.position = position;
+                Vector3 position = state.startPosition;
+                position.y = state.groundY + (scale.y * state.localBottomOffset);
+                state.birdTransform.position = position;
             })
             .ToUniTask(token);
     }
