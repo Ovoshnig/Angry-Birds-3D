@@ -9,7 +9,7 @@ public class DataStorageInstaller : IInstaller
 {
     public void Install(IContainerBuilder builder)
     {
-        builder.UseEntryPoints(entryPoints =>
+        builder.UseEntryPoints(static entryPoints =>
         {
             entryPoints.Add<SaveStorage>().As<DataStorage>().AsSelf();
             entryPoints.Add<SettingsStorage>().As<DataStorage>().AsSelf();

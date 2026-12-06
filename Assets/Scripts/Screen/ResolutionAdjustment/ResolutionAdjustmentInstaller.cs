@@ -9,7 +9,7 @@ public class ResolutionAdjustmentInstaller : IInstaller
     {
         builder.RegisterInstanceInHierarchy<ResolutionAdjustDropdownView>();
 
-        builder.UseEntryPoints(entryPoints =>
+        builder.UseEntryPoints(static entryPoints =>
         {
             entryPoints.Add<ResolutionAdjuster>().AsSelf();
             entryPoints.Add<ResolutionAdjusterDropdownViewMediator>();

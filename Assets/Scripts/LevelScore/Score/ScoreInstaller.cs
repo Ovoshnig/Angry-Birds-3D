@@ -10,7 +10,7 @@ public class ScoreInstaller : IInstaller
         builder.RegisterInstanceInHierarchy<ScoreView>();
         builder.Register<ScoreModel>(Lifetime.Singleton);
 
-        builder.UseEntryPoints(entryPoints =>
+        builder.UseEntryPoints(static entryPoints =>
         {
             entryPoints.Add<ScoreModelViewMediator>();
             entryPoints.Add<ScoreModelPointsPoolMediator>();

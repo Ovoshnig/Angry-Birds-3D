@@ -22,7 +22,7 @@ public class ProjectLifetimeScope : LifetimeScope
     {
         builder.Register<InputActions>(Lifetime.Singleton);
 
-        builder.UseEntryPoints(entryPoints =>
+        builder.UseEntryPoints(static entryPoints =>
         {
             entryPoints.Add<ScreenInputProvider>().AsSelf();
             entryPoints.Add<FullScreenAdjuster>().AsSelf();

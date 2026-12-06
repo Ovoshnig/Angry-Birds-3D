@@ -12,7 +12,7 @@ public class LevelStateTrackingInstaller : IInstaller
         builder.RegisterInstanceInHierarchy<FinalScoreView>();
         builder.RegisterInstanceInHierarchy<FailurePanelView>().AsSelf().As<CompletionPanelView>();
 
-        builder.UseEntryPoints(entryPoints =>
+        builder.UseEntryPoints(static entryPoints =>
         {
             entryPoints.Add<ActivityTracker>().AsSelf();
             entryPoints.Add<LevelStateTracker>().AsSelf();

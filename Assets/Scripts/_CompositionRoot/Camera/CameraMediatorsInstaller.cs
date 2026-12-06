@@ -4,7 +4,7 @@ public class CameraMediatorsInstaller : IInstaller
 {
     public void Install(IContainerBuilder builder)
     {
-        builder.UseEntryPoints(entryPoints =>
+        builder.UseEntryPoints(static entryPoints =>
         {
             entryPoints.Add<CameraSwitchViewBirdFlyerMediator>();
             entryPoints.Add<CameraSwitchViewEggDroppingBirdPowerMediator>();

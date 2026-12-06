@@ -9,7 +9,7 @@ public class PauseMenuWindowInstaller : IInstaller
     {
         builder.RegisterInstanceInHierarchy<WindowView>();
 
-        builder.UseEntryPoints(entryPoints =>
+        builder.UseEntryPoints(static entryPoints =>
         {
             entryPoints.Add<PauseMenuWindow>().AsSelf().As<Window>();
             entryPoints.Add<WindowMediator>();

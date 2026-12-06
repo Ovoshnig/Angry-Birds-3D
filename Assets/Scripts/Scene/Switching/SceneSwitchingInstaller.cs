@@ -9,7 +9,7 @@ public class SceneSwitchingInstaller : IInstaller
     {
         builder.RegisterInstancesInHierarchy<SceneSwitchPanelView>();
 
-        builder.UseEntryPoints(entryPoints =>
+        builder.UseEntryPoints(static entryPoints =>
         {
             entryPoints.Add<SceneSwitchPanelsMediator>();
             entryPoints.Add<SaveStorageSceneSwitchPanelsMediator>();

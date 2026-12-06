@@ -9,7 +9,7 @@ public class VSyncAdjustmentInstaller : IInstaller
     {
         builder.RegisterInstanceInHierarchy<VSyncAdjustToggleView>();
 
-        builder.UseEntryPoints(entryPoints =>
+        builder.UseEntryPoints(static entryPoints =>
         {
             entryPoints.Add<VSyncAdjuster>().AsSelf();
             entryPoints.Add<VSyncAdjusterToggleViewMediator>();

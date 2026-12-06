@@ -9,7 +9,7 @@ public class BirdFeatherParticleInstaller : IInstaller
     {
         builder.RegisterComponentInNewPrefab(_featherParticlePrefab, Lifetime.Singleton);
 
-        builder.UseEntryPoints(entryPoints =>
+        builder.UseEntryPoints(static entryPoints =>
         {
             entryPoints.Add<FeatherParticleViewObjectColliderMediator>();
             entryPoints.Add<FeatherParticleViewBirdDestroyerMediator>();

@@ -18,9 +18,7 @@ public class AudioMusicInstaller(MusicPlayerView musicPlayerView) : IInstaller
         builder.Register<MusicQueue<object>>(Lifetime.Singleton);
         builder.Register<MusicPlayer>(Lifetime.Singleton);
 
-        builder.RegisterComponentInNewPrefab(_musicPlayerView, Lifetime.Singleton)
-            .DontDestroyOnLoad();
-
+        builder.RegisterComponentInNewPrefab(_musicPlayerView, Lifetime.Singleton).DontDestroyOnLoad();
         builder.RegisterEntryPoint<MusicPlayerMediator>();
     }
 }

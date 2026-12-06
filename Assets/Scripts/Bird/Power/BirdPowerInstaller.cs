@@ -13,7 +13,7 @@ public class BirdPowerInstaller : IInstaller
         builder.Register<BirdPowerRegistry>(Lifetime.Singleton);
         builder.Register<BirdExploder>(Lifetime.Singleton);
 
-        builder.UseEntryPoints(entryPoints =>
+        builder.UseEntryPoints(static entryPoints =>
         {
             entryPoints.Add<BirdPowerActivator>().AsSelf();
             entryPoints.Add<BirdPowerActivatorBirdFlyerMediator>().AsSelf();

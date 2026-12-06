@@ -9,7 +9,7 @@ public class LegacySceneSwitchingInstaller : IInstaller
     {
         builder.RegisterInstancesInHierarchy<SceneSwitchButtonView>();
 
-        builder.UseEntryPoints(entryPoints =>
+        builder.UseEntryPoints(static entryPoints =>
         {
             entryPoints.Add<SceneSwitchButtonViewsMediator>();
             entryPoints.Add<SaveStorageSceneButtonViewsMediator>();

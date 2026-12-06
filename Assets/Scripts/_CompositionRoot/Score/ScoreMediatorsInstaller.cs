@@ -4,7 +4,7 @@ public class ScoreMediatorsInstaller : IInstaller
 {
     public void Install(IContainerBuilder builder)
     {
-        builder.UseEntryPoints(entryPoints =>
+        builder.UseEntryPoints(static entryPoints =>
         {
             entryPoints.Add<PointsPoolObjectDestroyerMediator>();
             entryPoints.Add<PointsPoolBirdDisplayerMediator>();

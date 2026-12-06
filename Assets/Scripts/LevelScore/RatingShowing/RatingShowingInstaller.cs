@@ -9,7 +9,7 @@ public class RatingShowingInstaller : IInstaller
     {
         builder.RegisterInstancesInHierarchy<RatingShowerView>();
 
-        builder.UseEntryPoints(entryPoints =>
+        builder.UseEntryPoints(static entryPoints =>
         {
             entryPoints.Add<RatingShower>().AsSelf();
             entryPoints.Add<RatingShowerViewsMediator>();

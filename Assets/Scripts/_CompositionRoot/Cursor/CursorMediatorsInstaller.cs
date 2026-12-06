@@ -4,7 +4,7 @@ public class CursorMediatorsInstaller : IInstaller
 {
     public void Install(IContainerBuilder builder)
     {
-        builder.UseEntryPoints(entryPoints =>
+        builder.UseEntryPoints(static entryPoints =>
         {
             entryPoints.Add<CursorStateModelSlingshotShooterMediator>();
             entryPoints.Add<CursorStateModelWindowTrackerMediator>();

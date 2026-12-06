@@ -9,7 +9,7 @@ public class RecordRatingInstaller : IInstaller
     {
         builder.RegisterInstanceInHierarchy<RecordRatingView>();
 
-        builder.UseEntryPoints(entryPoints =>
+        builder.UseEntryPoints(static entryPoints =>
         {
             entryPoints.Add<RecordRatingSaver>().AsSelf();
             entryPoints.Add<RecordRatingSaverViewMediator>();

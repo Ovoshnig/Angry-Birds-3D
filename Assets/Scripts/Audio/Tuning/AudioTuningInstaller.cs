@@ -16,7 +16,7 @@ public class AudioTuningInstaller : IInstaller
 
         builder.Register<AudioMixerTuner>(Lifetime.Singleton);
 
-        builder.UseEntryPoints(entryPoints =>
+        builder.UseEntryPoints(static entryPoints =>
         {
             entryPoints.Add<MusicSliderModel>().As<AudioSliderModel>().AsSelf();
             entryPoints.Add<SFXSliderModel>().As<AudioSliderModel>().AsSelf();
